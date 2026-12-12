@@ -1,0 +1,1000 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,tikz}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta]{hyperref}
+\textwidth=160mm
+\textheight=220mm
+\topmargin=5mm
+\hoffset=-20mm
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+
+\begin{document}
+
+\title[Compact Lie group integrals]{Gaussian conditioning for compact Lie group integrals}
+\author{Teo 2.1 and Claude 5.5}
+
+\subjclass[2020]{60B15 (15B52, 33C45, 41A60)}
+\keywords{Symplectic group, Bistochastic group, Free orthogonal group, Gaussian conditioning}
+
+\begin{abstract}
+We show that the Gaussian conditioning method for the polynomial integrals over the orthogonal and unitary groups extends to the other basic compact Lie groups. For the symplectic group $Sp_N$ the columns become quaternionic Gaussian vectors, and the two-row integrals are given by balanced ${}_4F_3$ series, with the parameter being $\beta/2$, in a uniform way for $O_N,U_N,Sp_N$. For the bistochastic groups $B_N,C_N$ we have an extra linear multiplier, and the integrals of $\prod_ju_{1j}^{2k}$ over $B_N$ see whether $N$ is a square, with the two-row and three-row integrals seeing whether $N$ is of the form $4m^2$. Finally, the reflection groups $S_N,H_N^s$ appear by replacing the Gaussian variables by compound Poisson variables, and conditioning the counts. For the free orthogonal group $O_N^+$, the one-row Weingarten function summed over one side depends only on the dual tree of the pairing, and is computed by an Askey-Wilson functional, and by a primitive of a divided difference operator.
+\end{abstract}
+
+\maketitle
+
+{\baselineskip=13pt\tableofcontents}
+
+\section*{Introduction}
+
+The polynomial integrals over a compact Lie group $G\subset U_N$ are the following quantities, depending on matrices of exponents $a,b$, with the integration being with respect to the Haar measure:
+$$I(a,b)=\int_G\prod_{ij}u_{ij}^{a_{ij}}\bar{u}_{ij}^{b_{ij}}\,du$$
+
+The standard tool for computing such integrals is the Weingarten formula \cite{col,csn,wei}, whose modern theory is surveyed in \cite{cmn}, and which expresses $I(a,b)$ as a sum over pairs of pairings, or of permutations, weighted by the inverse of a Gram matrix. This formula is extremely efficient when the degree is fixed and $N\to\infty$, but less so in the opposite regime, where $N$ is fixed and the degree goes to $\infty$, which is the one relevant in relation with the Hadamard matrices \cite{bcs}.
+
+In \cite{gco,uco} the cases $G=O_N$ and $G=U_N$ were investigated by using Gaussian conditioning: the first $p$ rows of $u\in G$ are, up to normalization, a Gaussian $p\times N$ matrix conditioned to have orthogonal rows, and the conditioning can be performed with Lagrange multipliers, the key point being that the Fourier transform of the conditioning factorizes over the columns. This led to one-variable formulae for the two-row integrals, to explicit hypergeometric formulae for the $2\times2$ integrals, proving some old conjectures from \cite{int}, and to the exact asymptotics of the integrals of $\prod_{ij}|u_{ij}|^{2k}$, which see the remainder of $N$ modulo $4$ in the orthogonal case \cite{gco}, and the complex Hadamard matrices in the unitary case \cite{uco}.
+
+We discuss here the extension of these methods to the other basic compact Lie groups. Our first observation is that the orthogonal, unitary and symplectic groups can be treated in a uniform way, with $\beta=1,2,4$ being the dimension of the field $F=\mathbb R,\mathbb C,\mathbb H$, and with $n=N,N,N/2$ being the number of columns over $F$:
+
+\begin{theoremA}
+For $G=O_N,U_N,Sp_N$, any $p\leq n$ with $n>p(p-1)$, and any product $f=\prod_jf_j$ of monomials in the real coordinates of the columns of the first $p$ rows, of degree $2A_i$ on row $i$,
+$$\int_Gf(u)du=\frac{1}{\prod_im_{n-p+1}^\beta(A_i)}\cdot\frac{\int\det(1-iS)^{-\beta n/2}\prod_j\gamma_{f_j}(\Sigma_S)\,dS}{\int\det(1-iS)^{-\beta n/2}\,dS},$$
+with $S\in M_p(F)$ Hermitian with $0$ on the diagonal, $\gamma_{f_j}(\Sigma_S)$ being the Wick moments for the covariance $\Sigma_S=\beta^{-1}(1-iS)^{-1}$, written in real coordinates, and $m_M^\beta(j)=(2/\beta)^j(\beta M/2)_j$.
+\end{theoremA}
+
+Here the case $F=\mathbb R$ is the main formula from \cite{gco}, and the case $F=\mathbb C$ is the main formula from \cite{uco}, in real coordinates. At $p=1$ there is no multiplier, and Theorem A reduces to the well-known fact that a row of $G$ is the normalization of a Gaussian vector over $F$. In the quaternionic case, the columns become independent quaternionic Gaussian vectors, and we will see that this is the same as conditioning a complex Gaussian matrix $Y$ by $YY^*=1$ and $YJY^t=0$. At $p=2$ there is a single multiplier, which can be identified with the entry $u_{11}\in F$, and this leads to:
+
+\begin{theoremB}
+For $G=O_N,U_N,Sp_N$ with $n\geq2$, and with $h=\beta/2$ and $M=\beta(n-1)/2$, we have
+$$\int_G|u_{11}|^{2a}|u_{12}|^{2c}|u_{21}|^{2b}|u_{22}|^{2d}du=P\cdot{}_4F_3\left(\begin{matrix}-a,\ -c,\ M+b+d,\ M-h\\ M+b,\ M+d,\ 1-h-a-c\end{matrix};1\right),$$
+with $P=(h)_b(h)_d(h)_{a+c}(M+b)_c(M+d)_a/((M)_{a+c}(M+h)_{a+b+c+d})$, the series being balanced, and with the entries $u_{ij}$ being taken in $F$, that is, as $2\times2$ blocks, in the symplectic case.
+\end{theoremB}
+
+At $\beta=1,2$ this is the formula from \cite{gco,uco}, at $e=0$, and at $\beta=4$ this is new. As an example, we have $\int_{Sp_N}|u_{11}u_{12}u_{21}u_{22}|^2du=8(2N^2-2N+3)/(N(N-2)(N-1)(N+1)(N+2)(N+3))$, with quaternionic entries, the numerator being irreducible, so that no formula as a product of factorials exists. Also, the $2\times2$ integrals over $Sp_N$ turn out to be, up to the factor $-(N-3)(N-2)(N-1)$, the integrals over $U_{N-2}$ from \cite{uco} involving the extra mixed factor $u_{11}\bar{u}_{12}\bar{u}_{21}u_{22}$, so the symplectic case is in a certain sense unitary.
+
+Our second series of results concerns the bistochastic groups $B_N\subset O_N$ and $C_N\subset U_N$, formed by the matrices having the all-one vector $\xi$ as eigenvector, with eigenvalue $1$. We have $B_N\simeq O_{N-1}$ and $C_N\simeq U_{N-1}$, but the coordinates $u_{ij}$ are not compatible with these isomorphisms. Here the first $p$ rows are Gaussian matrices conditioned to have orthonormal rows, with all row sums equal to $1$, and we have an extra linear multiplier, the column factors becoming Hermite-type polynomials. This extra multiplier can be integrated out, which amounts in conditioning the columns by their sum. In the regime ``$N$ fixed, degree $\to\infty$'', which is the one relevant for the Hadamard matrices, we have the following result, in the spirit of \cite{gco}:
+
+\begin{theoremC}
+For $N\geq3$, the integrals $I_p(k)=\int_{B_N}\prod_{i\leq p}\prod_ju_{ij}^{2k}du$ have the following properties:
+\begin{enumerate}
+\item We have $I_1(k)\simeq c_NM_N^kk^{-(N-2)/2}$, with $c_N>0$ explicit, and $M_N=\max_b\alpha_b^{2(N-b)}\beta_b^{2b}$, where $N\alpha_b=1+\sqrt{(N-1)b/(N-b)}$ and $N\beta_b=\sqrt{(N-1)(N-b)/b}-1$, with $b\leq N-2$.
+
+\item In particular, we have $\lim_kI_1(k)^{1/k}=N^{-N}$ if and only if $N$ is a square.
+
+\item For $p=2,3$ we have $\lim_kI_p(k)^{1/k}=N^{-pN}$ if and only if $N=4m^2$, with $m\in\mathbb N$.
+\end{enumerate}
+\end{theoremC}
+
+Thus $B_N$ detects the squares with one row, and the numbers $4m^2$ with two or three rows, in analogy with the parity of $N$, and with the remainder of $N$ modulo $4$, detected by the two-row and the three-row integrals over $O_N$ \cite{gco}. Moreover, for $N=2M$ with $M\geq3$ odd, the normalized 2-row maximum for $B_N$ is at most the normalized 3-row maximum for $O_N$ from \cite{gco}, with equality precisely when $N=4m^2\pm2$, the maximum points for $O_N$ producing then, by changing signs, the maximum points for $B_N$. On the other hand, $C_N$ and $Sp_N$ have no such arithmetic, their growth rates being always the Hadamard bound, as for $U_N$.
+
+Finally, the method extends as well to the reflection groups $H_N^s=\mathbb Z_s\wr S_N$, which include the symmetric group $S_N$, the hyperoctahedral group $H_N$, and the group $K_N=\mathbb T\wr S_N$ at $s=\infty$. Here the Gaussian variables must be replaced by compound Poisson variables, and the orthogonality conditions by conditions on the counts, and we have:
+
+\begin{theoremD}
+Let $X$ be a $p\times N$ matrix with independent compound Poisson entries, of intensity $1$, with jumps uniform on $\mathbb Z_s$, and count matrix $C$. Conditionally on $CC^t=1$, the matrix $X$ is distributed as the first $p$ rows of $H_N^s$, and the corresponding integrals are given by Fourier integrals over $\mathbb T^p$, factorizing over the columns. Also, the moments of the entries of $X$ are sums over partitions with blocks balanced modulo $s$, given by the Bell numbers at $s=1$.
+\end{theoremD}
+
+The same works for the quaternionic reflection group $SU_2\wr S_{N/2}\subset Sp_N$. The groups discussed in this paper, and the inclusions between them, are as follows:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\node[draw=magenta,thick,rounded corners,fill=magenta!8] (O) at (0,2) {$O_N$};
+\node[draw=magenta,thick,rounded corners,fill=magenta!8] (U) at (4,2) {$U_N$};
+\node[draw=magenta,thick,rounded corners,fill=magenta!8] (Sp) at (8,2) {$Sp_N$};
+\node[draw=blue,thick,rounded corners,fill=blue!6] (B) at (-1.2,0.8) {$B_N$};
+\node[draw=blue,thick,rounded corners,fill=blue!6] (C) at (2.8,0.8) {$C_N$};
+\node[draw=brown,thick,rounded corners,fill=brown!8] (H) at (1.2,0.8) {$H_N$};
+\node[draw=brown,thick,rounded corners,fill=brown!8] (K) at (5.2,0.8) {$K_N$};
+\node[draw=brown,thick,rounded corners,fill=brown!8] (Hs) at (5.2,-0.4) {$H_N^s$};
+\node[draw=brown,thick,rounded corners,fill=brown!8] (S) at (0,-0.4) {$S_N$};
+\node[draw=brown,thick,rounded corners,fill=brown!8] (W) at (8,0.8) {$SU_2\wr S_{N/2}$};
+\draw[->,thick] (O)--(U); \draw[->,thick] (Sp)--(U);
+\draw[->,thick] (B)--(O); \draw[->,thick] (H)--(O); \draw[->,thick] (C)--(U); \draw[->,thick] (K)--(U); \draw[->,thick] (W)--(Sp);
+\draw[->,thick] (S)--(B); \draw[->,thick] (S)--(H); \draw[->,thick] (B.east) .. controls (0.1,0.2) and (1.9,0.1) .. (C.south west); \draw[->,thick] (Hs)--(K); \draw[->,thick] (S)--(Hs);
+\end{tikzpicture}
+\end{center}
+
+Finally, all this has an algebraic counterpart, in terms of easiness \cite{bsp} and super-easiness \cite{sew}: the categories of partitions are encoded in the laws of the entries and in the conditions, and the Weingarten function, summed over one side, is a multiplier integral. For the free orthogonal group $O_N^+$ there is no multiplier integral, but there is a free analogue, in one polynomial variable $t$, playing the role of a free multiplier. Consider the divided difference operator on $\mathbb C[t]$ given by
+$$Df(t)=\frac{f(y_+)-f(y_-)}{y_+-y_-},$$
+where $y_\pm$ are the roots of $y^2-N(1-t)y+t^2-Nt=0$, so that $t,y_\pm$ lie on the conic $t^2+Nty+y^2=N(t+y)$. Let $\eta$ be the inverse of $D$ on the polynomials vanishing at $0$, and set $\varphi(g)=(\eta g)'(0)$. Given a rooted tree $T$, set $F_\bullet=1$, and $F_T=\prod_c\eta(F_{T_c})$, with the product over the subtrees hanging at the children of the root. We have then:
+
+\begin{theoremE}
+For $O_N^+$ with $N\geq2$, and a noncrossing pairing $\sigma$ with $m$ blocks, the row-summed Weingarten function $w(\sigma)=\sum_\pi W_{2m,N}(\pi,\sigma)$ is given by
+$$N^mw(\sigma)=\varphi(F_{T(\sigma)}),$$
+with $T(\sigma)$ being the dual tree of $\sigma$, rooted anywhere. Thus $w(\sigma)$ depends only on $T(\sigma)$, as an abstract tree, and $\varphi$ is an Askey-Wilson functional, with $\eta$ being tridiagonal in its orthogonal polynomials, with explicit coefficients in terms of $N=q+q^{-1}$.
+\end{theoremE}
+
+The key ingredients here are a boundary identity for $D$, which makes $\eta$ symmetric with respect to $\varphi$, and a contraction identity, which matches the capping of noncrossing pairings, in the spirit of the dual bases of Brannan and Collins \cite{bcd}. The function $w(\sigma)$ is not always positive, and the semicircular interpretation of the above, over the algebra $\mathbb C[t]$, is only algebraic.
+
+The paper is organized as follows: 1 contains the general theory, 2-3 deal with the symplectic groups and the two-row formulae, 4-5 deal with the bistochastic groups, 6 deals with the reflection groups, 7 discusses the algebraic aspects, and 8 deals with the free orthogonal groups.
+
+\medskip
+
+\noindent{\bf Acknowledgements.} We would like to thank GPT for a very useful referee report.
+
+\section{Gaussian conditioning}
+
+Let $F=\mathbb R,\mathbb C,\mathbb H$, and $\beta=1,2,4$ be its real dimension. We denote by $G_n(F)$ the group of matrices $u\in M_n(F)$ satisfying $uu^*=1$, which is $O_n$, $U_n$, or the compact symplectic group. In the quaternionic case we use the embedding $\mathbb H\subset M_2(\mathbb C)$ given by
+$$z+wj\to\begin{pmatrix}z&w\\ -\bar{w}&\bar{z}\end{pmatrix},$$
+which identifies $G_n(\mathbb H)$ with the group $Sp_N=\{u\in U_N|uJu^t=J\}$, with $N=2n$, and with $J$ having the blocks $\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$ on the diagonal. Thus, the groups $G=O_N,U_N,Sp_N$ appear in this way, with $n=N,N,N/2$, and the polynomial functions on $G$ are the polynomials in the real coordinates of the entries $u_{ij}\in F$. For the linear algebra over $\mathbb H$, see \cite{zha}.
+
+We identify $F^p=\mathbb R^{\beta p}$, and we call standard Gaussian variable over $F$ a variable whose real coordinates are independent, centered, of variance $1/\beta$, so that $E|x|^2=1$. We use the following well-known facts, see \cite{dum,ede,mui}:
+
+\begin{proposition}
+Let $X$ be a $p\times n$ matrix over $F$, with $p\leq n$, having independent standard Gaussian entries. We have then $X=W^{1/2}U$, where $W=XX^*$ has density proportional to
+$$\det W^{\beta(n-p+1)/2-1}e^{-\beta\,tr(W)/2},$$
+and where $U$ is independent of $W$, and distributed as the first $p$ rows of a Haar matrix in $G_n(F)$.
+\end{proposition}
+
+\begin{proof}
+This is well-known, see \cite{dum,ede,mui}, with the determinant of a quaternionic Hermitian matrix being the product of its $p$ eigenvalues \cite{zha}. The independence comes from the invariance of the law of $X$ under the right action of $G_n(F)$, which preserves $W$, and which is transitive on the first rows.
+\end{proof}
+
+When conditioning $W$ to be diagonal, its density becomes a product of Gamma densities, and we obtain the following statement, where $m_M^\beta(j)=(2/\beta)^j(\beta M/2)_j$, with $(x)_j=x(x+1)\ldots(x+j-1)$:
+
+\begin{proposition}
+Conditionally on $\langle x_k,x_l\rangle=0$ for $k\neq l$, the squared norms $w_k=||x_k||^2$ of the rows are independent, with density proportional to $w^{\beta(n-p+1)/2-1}e^{-\beta w/2}$, and are independent of the normalized rows. Thus, for any polynomial $f$ which is homogeneous of degree $2A_i$ in the real coordinates of the row $i$, for any $i$, we have
+$$E\Big[f(X)\Big|\langle x_k,x_l\rangle=0,\forall k\neq l\Big]=\prod_im_{n-p+1}^\beta(A_i)\cdot\int_{G_n(F)}f(u)du,$$
+relating the conditional moments of $X$ to the integrals over the group.
+\end{proposition}
+
+\begin{proof}
+On the diagonal matrices the density of $W$ becomes $\prod_kw_k^{\beta(n-p+1)/2-1}e^{-\beta w_k/2}$, and the moments of order $j$ of this law are the numbers $m_{n-p+1}^\beta(j)$. Since $U$ is independent of $W$, and $x_k=\sqrt{w_k}u_k$ when $W$ is diagonal, this gives the result. As for the conditioning at $0$, this is legitimate by continuity: if we fix the off-diagonal entries of $W$, and replace the diagonal entries successively by the Schur pivots $d_i>0$, the change of variables has unit triangular Jacobian, and we have $\det W=\prod_id_i$ and $tr(W)\geq\sum_id_i$, so dominated convergence applies, even with a polynomial inserted.
+\end{proof}
+
+At $\beta=1,2$ we have $m_M^1(j)=M(M+2)\ldots(M+2j-2)$ and $m_M^2(j)=(M)_j$, which are the numbers from \cite{gco,uco}. In order to perform the conditioning with Lagrange multipliers, we use real coordinates. For $S\in M_p(F)$ Hermitian, we denote by $S^{\mathbb R}\in M_{\beta p}(\mathbb R)$ the real matrix of the map $x\to Sx$, which is symmetric, and we have, with $x^{(j)}$ being the columns of $X$:
+$$Re\,tr(SW)=\sum_jx^{(j)*}Sx^{(j)}=\sum_jx_{\mathbb R}^{(j)t}S^{\mathbb R}x_{\mathbb R}^{(j)}$$
+
+Thus, when tilting the law of $X$ by $e^{\frac{i\beta}{2}Re\,tr(SW)}$, the columns remain independent, each of them becoming a Gaussian vector in $\mathbb R^{\beta p}$, with complex covariance $\Sigma_S=\beta^{-1}(1-iS^{\mathbb R})^{-1}$, and with normalization constant $\det(1-iS^{\mathbb R})^{-1/2}=\det(1-iS)^{-\beta/2}$, where $\det(1-iS)=\prod_\lambda(1-i\lambda)$, the product being over the $p$ eigenvalues of $S$. Here $i$ is the imaginary unit of the complexification of $\mathbb R^{\beta p}$, commuting with everything. We use:
+
+\begin{definition}
+For $c\in\mathbb N^{\beta p}$ and $\Sigma\in M_{\beta p}(\mathbb C)$ symmetric we set
+$$\gamma_c(\Sigma)=\sum_\pi\prod_{(r,s)\in\pi}\Sigma_{i_ri_s},$$
+with the sum over the pairings $\pi$ of the multi-index $i=(1^{c_1},\ldots,(\beta p)^{c_{\beta p}})$.
+\end{definition}
+
+By the Wick formula, for $\Sigma$ positive definite this is the moment $E[\prod_ly_l^{c_l}]$ of a centered Gaussian vector $y$ of covariance $\Sigma$, and $\gamma_c(\Sigma)$ is the analytic extension of this moment. For a monomial $f_j$ in the real coordinates of the column $j$, we write $\gamma_{f_j}$ for the corresponding function $\gamma_c$. We can now formulate our main result, which unifies the formulae from \cite{gco,uco}:
+
+\begin{theorem}
+For $G=G_n(F)$, any $p\leq n$ with $n>p(p-1)$, and any product $f=\prod_jf_j$ of monomials in the real coordinates of the columns of the first $p$ rows, of degree $2A_i$ on the row $i$,
+$$\int_Gf(u)du=\frac{1}{\prod_im_{n-p+1}^\beta(A_i)}\cdot\frac{\int\det(1-iS)^{-\beta n/2}\prod_j\gamma_{f_j}(\Sigma_S)\,dS}{\int\det(1-iS)^{-\beta n/2}\,dS},$$
+with the integrals over the Hermitian $S\in M_p(F)$ having $0$ on the diagonal, with $\Sigma_S=\beta^{-1}(1-iS^{\mathbb R})^{-1}$, and with $\det(1-iS)^{-\beta n/2}=\exp[-(\beta n/2)tr\log(1-iS)]$, the branch being continued from $S=0$.
+\end{theorem}
+
+\begin{proof}
+By Fourier inversion, the conditional expectation in Proposition 1.2 is the ratio of the Fourier integrals of $E[f(X)e^{\frac{i\beta}{2}Re\,tr(SW)}]$ and $E[e^{\frac{i\beta}{2}Re\,tr(SW)}]$, over the multipliers $S$, which form a real space of dimension $\beta p(p-1)/2$, dual to the off-diagonal part of $W$. By the above discussion, these quantities factorize over the columns, and this gives the formula. As for the convergence, we have $||(1-iS^{\mathbb R})^{-1}||\leq1$, so the factors $\gamma_{f_j}$ are bounded, and $|\det(1-iS)|=\prod_\lambda(1+\lambda^2)^{1/2}\geq(1+||S||^2)^{1/2}$, with $||S||$ being the Hilbert-Schmidt norm, so the integrals converge absolutely when $\beta n/2>\beta p(p-1)/2$. Finally, when a degree is odd, both sides vanish, by using the diagonal matrices with entries $\pm1$.
+\end{proof}
+
+Here are the laws of $|u_{11}|^2$ over $G_n(F)$, which are the laws $Beta(\beta/2,\beta(n-1)/2)$, and which will play a key role in what follows, at $n=5$, the curve for $\beta=1$ being cut:
+
+\begin{center}
+\begin{tikzpicture}[xscale=6,yscale=0.9]
+\draw[->] (0,0) -- (1.08,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,4.2);
+\draw[thick,magenta,domain=0.035:1,samples=80] plot (\x,{0.75*(1-\x)/sqrt(\x)});
+\draw[thick,blue,domain=0:1,samples=80] plot (\x,{4*(1-\x)^3});
+\draw[thick,brown,domain=0:1,samples=80] plot (\x,{72*\x*(1-\x)^7});
+\node[magenta] at (0.62,1.05) {\small$\beta=1$};
+\node[blue] at (0.42,2.05) {\small$\beta=2$};
+\node[brown] at (0.25,3.7) {\small$\beta=4$};
+\node[below] at (1,0) {\small$1$};
+\foreach \y in {1,2,3,4} \draw (-0.01,\y) -- (0,\y) node[left] {\small$\y$};
+\end{tikzpicture}
+\end{center}
+
+As in \cite{gco,uco}, the zero diagonal of the multipliers breaks the invariance of the problem under the conjugation by $G_p(F)$. This can be fixed by conditioning the whole Gram matrix, the resulting weights being of the type considered by Hua \cite{hua}, and studied by Neretin \cite{ne1}, and we have:
+
+\begin{theorem}
+For $G=G_n(F)$, any $p\leq n$ with $n>p(p-1)+2p/\beta$, and any product $f=\prod_jf_j$ of monomials in the real coordinates of the columns of the first $p$ rows, we have
+$$\int_Gf(u)du=\frac{\int e^{-\frac{i\beta}{2}tr(S)}\det(1-iS)^{-\beta n/2}\prod_j\gamma_{f_j}(\Sigma_S)\,dS}{\int e^{-\frac{i\beta}{2}tr(S)}\det(1-iS)^{-\beta n/2}\,dS},$$
+with the integrals over all the Hermitian matrices $S\in M_p(F)$, the weight in the integrals being invariant under the conjugation by $G_p(F)$.
+\end{theorem}
+
+\begin{proof}
+Conditionally on $W=1$ the matrix $X$ is distributed as the first $p$ rows of $G$, by Proposition 1.1, so the integral is the ratio of the Fourier integrals of $E[f(X)e^{\frac{i\beta}{2}Re\,tr(S(W-1))}]$ and $E[e^{\frac{i\beta}{2}Re\,tr(S(W-1))}]$, over all Hermitian $S$, and we can conclude as in the proof of Theorem 1.4, the space of multipliers having now real dimension $p+\beta p(p-1)/2$.
+\end{proof}
+
+\section{Symplectic groups}
+
+In this section we discuss the case $F=\mathbb H$, that is, the symplectic groups $Sp_N\subset U_N$, with $N=2n$. The Weingarten formula for these groups goes back to Collins and \'Sniady \cite{csn}, and in terms of partitions, $Sp_N$ can be thought of as the orthogonal group in dimension $-N$, see \cite{sew}. Here we will be interested in the Gaussian conditioning approach. Let us mention that Gaussian integrals and Fourier multipliers for the symplectic constraints appear as well in the recursive method of Gorin and L\'opez \cite{glo}, and that Coulembier and Kieburg \cite{cki}, via Pizzetti formulae for Stiefel manifolds, have the full Gram delta integral, and a generating function version of Theorem 1.5, for two quaternionic rows. Our contribution here is the zero-diagonal formula over $\mathbb H$, with its single Beta variable, and its consequences.
+
+Let us first explain how Theorem 1.4 looks like, in complex coordinates. With the conventions from section 1, the rows $2k$ of $u\in Sp_N$ are determined by the rows $2k-1$, because the condition $uJu^t=J$ reads $u=J^{-1}\bar{u}J$, and so $u_{2k}=\bar{u}_{2k-1}J$. Thus, the first $p$ rows of $Sp_N$ over $\mathbb H$ correspond to a $p\times N$ complex matrix $Y$, formed by the rows $1,3,\ldots,2p-1$, and we have:
+
+\begin{proposition}
+The matrix $Y$ formed by the odd rows $1,3,\ldots,2p-1$ of a Haar matrix in $Sp_N$ is uniform on the manifold of complex $p\times N$ matrices satisfying
+$$YY^*=1,\qquad YJY^t=0,$$
+and this is the law of a complex Gaussian $p\times N$ matrix, conditioned by these equations.
+\end{proposition}
+
+\begin{proof}
+With $y_k$ being the rows of $Y$, we have $\langle y_k,\bar{y}_lJ\rangle=(YJY^t)_{lk}$ and $\langle\bar{y}_kJ,\bar{y}_lJ\rangle=\langle y_l,y_k\rangle$, so the above equations state that the $2p$ vectors $y_k,\bar{y}_kJ$ are orthonormal, which means that they are the first $2p$ rows of a matrix in $Sp_N$. The law of $Y$ is invariant under the right action of $Sp_N$, which is transitive on our manifold, so it is the uniform law. Since the complex Gaussian law, and the above equations, are invariant under this action as well, the conditional law of a Gaussian matrix is uniform too.
+\end{proof}
+
+Thus, the quaternionic conditioning is the conditioning of a complex Gaussian matrix by 2 quadratic equations, $YY^*$ diagonal and $YJY^t=0$, with Hermitian and antisymmetric multipliers, and the columns which are paired by $J$ become jointly Gaussian, with a covariance $E[zz^*]$ and a pseudo-covariance $E[zz^t]$. This is the analytic counterpart of the symplectic Kronecker symbols from \cite{csn,sew}, which come from the pairings between $u$ and $u$, rather than between $u$ and $\bar{u}$.
+
+Let us discuss now the case $p=2$. Here the multiplier is a quaternion $q$, with $S=\begin{pmatrix}0&q\\ \bar{q}&0\end{pmatrix}$, so $S^2=|q|^2$, and $(1-iS)^{-1}=(1+iS)/(1+|q|^2)$. With $|q|=\tan\theta$, and with $t=\sin\theta\cdot q/|q|$, we obtain
+$$(1-iS)^{-1}=\begin{pmatrix}1-|t|^2&it\sqrt{1-|t|^2}\\ i\bar{t}\sqrt{1-|t|^2}&1-|t|^2\end{pmatrix}=C_t.$$
+
+Also, since the eigenvalues of $S$ are $\pm|q|$, the weight becomes $(1+|q|^2)^{-\beta n/2}d^\beta q$, which in terms of $x=|t|^2$ is proportional to $x^{\beta/2-1}(1-x)^{\beta(n-1)/2-1}dx$, times the uniform measure on the directions of $t$. This is the law of $u_{11}\in F$ over $G_n(F)$, and we obtain the following result, which covers \cite[Theorem 2.1]{gco} and \cite[Theorem 2.1]{uco}:
+
+\begin{theorem}
+For $G=O_N,U_N,Sp_N$, with $n\geq2$, and any product $f=\prod_jf_j$ of monomials in the real coordinates of the columns of the first $2$ rows, of degrees $2A,2B$ on these rows,
+$$m_{n-1}^\beta(A)\,m_{n-1}^\beta(B)\int_Gf(u)du=\int_G\prod_j\gamma_{f_j}(\beta^{-1}C_{u_{11}}^{\mathbb R})\,du,$$
+where $C_t^{\mathbb R}\in M_{2\beta}(\mathbb C)$ is the real matrix of the map $x\to C_tx$, with $t\in F$, $|t|\leq1$.
+\end{theorem}
+
+\begin{proof}
+This follows from Theorem 1.4 and the above discussion, the convergence holding for any $n\geq2$, because the weight $(1+|q|^2)^{-\beta n/2}|q|^{\beta-1}$ is integrable at $\infty$ as soon as $\beta n>\beta$.
+\end{proof}
+
+In the case of the moduli, the column factors can be computed explicitly, in a uniform way for $\beta=1,2,4$, with the parameter of the hypergeometric polynomials being $h=\beta/2$. Here the covariance is complex, and the Gaussian pair is understood via Wick continuation, with $|X|^2$ being the polynomial sum of the squares of the real coordinates:
+
+\begin{lemma}
+Let $(X,Y)$ be a Gaussian pair of vectors in $F$, of covariance $\beta^{-1}C_t^{\mathbb R}$, and $x=|t|^2$. Then
+$$E\big[|X|^{2a}|Y|^{2b}\big]=\left(\frac{2}{\beta}\right)^{a+b}(h)_a(h)_b(1-x)^b\,{}_2F_1(-a,b+h;h;x),$$
+with $h=\beta/2$. These are polynomials of degree $a+b$ in $x$, symmetric in $a,b$.
+\end{lemma}
+
+\begin{proof}
+The cross covariance is $i\sqrt{x(1-x)}/\beta$ times an orthogonal matrix, the matrix of the multiplication by $t/|t|$, so up to rotating $Y$, which does not change $|Y|$, the $\beta$ pairs of coordinates of $(X,Y)$ are independent, with covariance $\beta^{-1}\begin{pmatrix}1-x&i\rho\\ i\rho&1-x\end{pmatrix}$, where $\rho=\sqrt{x(1-x)}$. Thus, with $\sigma=2s(1-x)/\beta$ and $\tau=2u(1-x)/\beta$, we have
+$$E\big[e^{s|X|^2+u|Y|^2}\big]=\left((1-\sigma)(1-\tau)+\frac{x}{1-x}\,\sigma\tau\right)^{-h}.$$
+
+By expanding in powers of $\sigma\tau x/((1-x)(1-\sigma)(1-\tau))$ and using $(h)_r(h+r)_{a-r}(h+r)_{b-r}=(h)_a(h)_b/(h)_r$, the coefficient of $\sigma^a\tau^b$ is $(h)_a(h)_b\sum_r(-z)^r/(r!(a-r)!(b-r)!(h)_r)$, with $z=x/(1-x)$. Thus $E[|X|^{2a}|Y|^{2b}]$ is $(2/\beta)^{a+b}(h)_a(h)_b(1-x)^{a+b}{}_2F_1(-a,-b;h;-z)$, and the Pfaff transformation gives the result.
+\end{proof}
+
+The program betacol.py checks this formula against the coefficients of the above generating function, in exact arithmetic, for $\beta=1,2,4$ and $a,b\leq4$. Observe that at $\beta=1,2$ we recover \cite[Proposition 2.2]{gco} and \cite[Proposition 2.2]{uco}, the powers of $2$ coming from the normalization $E|x|^2=1$ used here.
+
+Before going further, let us mention that the method applies as well to the twisted quantum groups $O_N',Sp_N'$ from \cite{sew}, obtained by replacing some commutation relations by anticommutation ones. Indeed, the Weingarten formula for these quantum groups is the one for $O_N,Sp_N$, multiplied by a sign $(-1)^{n(i)+n(j)}$ which depends only on the multi-indices, and not on the pairings \cite{sew}, with $n(i)$ being the number of $r<s$ with $[i_r]<[i_s]$, where $[a]=a$ for $O_N'$, and where $[a]$ is the pair $\{2[a]-1,2[a]\}$ containing $a$, that is, $[a]=\lceil a/2\rceil$, for $Sp_N'$. Thus, the integrals of the ordered words over $O_N',Sp_N'$ are, up to an explicit sign, the corresponding integrals over $O_N,Sp_N$, and everything below applies to them.
+
+By combining now Theorem 2.2 with Lemma 2.3, we obtain the following result, which is the uniform version of \cite[Proposition 3.1]{gco} and \cite[Proposition 3.1]{uco}:
+
+\begin{theorem}
+For $G=O_N,U_N,Sp_N$, with $n\geq2$, and $a,b\in\mathbb N^q$ with $q\leq n$, having sums $A,B$,
+$$(M)_A(M)_B\int_G\prod_j|u_{1j}|^{2a_j}|u_{2j}|^{2b_j}du=\prod_j(h)_{a_j}(h)_{b_j}\cdot E\left[\prod_j(1-x)^{b_j}{}_2F_1(-a_j,b_j+h;h;x)\right],$$
+where $h=\beta/2$ and $M=\beta(n-1)/2$, with $x\sim Beta(h,M)$, the law of $|u_{11}|^2$, and with the entries $u_{ij}$ being taken in $F$.
+\end{theorem}
+
+\begin{proof}
+This follows from Theorem 2.2 and Lemma 2.3, the powers of $2/\beta$ simplifying, because $m_{n-1}^\beta(A)=(2/\beta)^A(M)_A$, and the same for $B$.
+\end{proof}
+
+\section{Hypergeometric aspects}
+
+In this section we discuss the $2\times2$ integrals of the moduli, in a uniform way for $\beta=1,2,4$. As a first application of Theorem 2.4, we have the following uniform version of the flipping, compression and transmutation properties from \cite{cgi,int}, where $J_n(a,b)$ denotes the right hand side of Theorem 2.4, with $h=\beta/2$ and $M=\beta(n-1)/2$:
+
+\begin{proposition}
+The normalized two-row integrals $J_n(a,b)$ have the following properties:
+\begin{enumerate}
+\item Flipping: $J_n(a,b)$ is invariant under exchanging $a_j$ and $b_j$, for any $j$.
+
+\item Compression: columns $(r_1,0),\ldots,(r_s,0)$ can be merged into $(r,0)$, with $r=\sum_ir_i$, up to the factor $\prod_i(h)_{r_i}/(h)_r$.
+
+\item Transmutation: appending a column $(r,0)$ multiplies $J_{n'}(a,b)$ by $(h)_r(M)_r/(M+h)_r$, where $n'=n+2r/\beta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), the column factors in Lemma 2.3 are symmetric in $a,b$. For (2), the column factor of $(r,0)$ is $(h)_r(1-x)^r$, up to the normalizations. For (3), this factor is absorbed into the law $Beta(h,M)$, which becomes $Beta(h,M+r)$, and the normalization comes from $E[(1-x)^r]=(M)_r/(M+h)_r$.
+\end{proof}
+
+Observe that the transmutation property changes $n$ by $2r/\beta$, which is $2r,r,r/2$ for the groups $O_N,U_N,Sp_N$, so that in the symplectic case this property is available only for $r$ even. In the $2\times2$ case, we have now the following result, which at $\beta=1,2$ is \cite[Theorem 3.2]{gco} and \cite[Theorem 3.2]{uco}, at $e=0$:
+
+\begin{theorem}
+For $G=O_N,U_N,Sp_N$ with $n\geq2$, and $a,b,c,d\in\mathbb N$, with $h=\beta/2$, $M=\beta(n-1)/2$ and $S=a+b+c+d$,
+$$\int_G|u_{11}|^{2a}|u_{12}|^{2c}|u_{21}|^{2b}|u_{22}|^{2d}du=P\cdot{}_4F_3\left(\begin{matrix}-a,\ -c,\ M+b+d,\ M-h\\ M+b,\ M+d,\ 1-h-a-c\end{matrix};1\right),$$
+with the entries $u_{ij}$ being taken in $F$, and with the following prefactor,
+$$P=\frac{(h)_b(h)_d(h)_{a+c}(M+b)_c(M+d)_a}{(M)_{a+c}(M+h)_S},$$
+the ${}_4F_3$ series being balanced, of Racah type.
+\end{theorem}
+
+\begin{proof}
+By Theorem 2.4 the integral is, up to the factor $(h)_a(h)_b(h)_c(h)_d/((M)_{a+c}(M)_{b+d})$, the expectation of $(1-x)^{b+d}J_{ab}(x)J_{cd}(x)$, with $x\sim Beta(h,M)$, where $J_{ab}(x)={}_2F_1(-a,b+h;h;x)$. The factor $(1-x)^{b+d}$ changes the law into $Beta(h,B)$, with $B=M+b+d$, with mass $(M)_{b+d}/(M+h)_{b+d}$. Set $K=h+B-1$. The Jacobi polynomials $R_j(x)={}_2F_1(-j,j+K;h;x)$ are orthogonal for this law, and with $A_j=E[J_{ab}R_j]$, Rodrigues' formula, $j$ integrations by parts and the Chu-Vandermonde summation give, for $0\leq j\leq a$,
+$$A_0=\frac{(B-b)_a}{(h+B)_a},\quad\frac{A_j}{A_0}=\frac{(-1)^j(-a)_j(b+h)_j(B)_j}{(h)_j(B-b)_j(h+B+a)_j},\quad E[R_j^2]=\frac{j!(B)_j}{(h)_j(K)_j}\cdot\frac{K}{K+2j}.$$
+
+With $A_j'$ being the coefficients for $(c,d)$, orthogonality gives $E[J_{ab}J_{cd}]=\sum_jA_jA_j'/E[R_j^2]$, which is a terminating very-well-poised ${}_7F_6$ series, and Whipple's transformation \cite{aar,bai}, with $-a$ terminating and $b+h,d+h$ paired, turns it into the balanced ${}_4F_3$ series in the statement, exactly as in \cite{gco,uco}, the computations there being valid for any $h>0$. The prefactor follows by collecting the terms, with $M-h=\beta(n-2)/2$. In the degenerate case $K=0$, which is $O_2$ with $b=d=0$, the convention from \cite{gco} applies, the limiting squared norms being $1$ at $j=0$, and $1/2$ for $j\geq1$.
+\end{proof}
+
+The program racahbeta.py checks Theorem 3.2 against Theorem 2.4, in exact arithmetic, for $\beta=1,2,4$, for all $a,b,c,d\leq3$, and for 5 values of $n$ for each $\beta$, which is 3840 cases. In the symplectic case, the program spwg.py computes the integrals directly, by using the Weingarten formula of \cite{csn}, with the fixed vectors of $u^{\otimes k}$ being the vectors $\xi_\pi(i)=\prod_{(r<s)\in\pi}J_{i_ri_s}$ indexed by the pairings, the Gram matrix being computed via the loops of $\pi\vee\sigma$, in exact arithmetic, and confirms Theorem 3.2 at $N=4,6,8,10$, for 7 values of $(a,b,c,d)$.
+
+Here are a few values of the integrals $\int_{Sp_N}|u_{11}|^{2a}|u_{12}|^{2c}|u_{21}|^{2b}|u_{22}|^{2d}du$, computed with spexamples.py, the denominators being products of linear factors in $N$, written with Pochhammer symbols, and the numerators having irreducible factors of degree 2 or 4:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$(a,b,c,d)$&numerator of the integral&denominator of the integral\\
+\hline
+$(1,1,1,1)$&$8(2N^2-2N+3)$&$(N-2)_6$\\
+\hline
+$(2,1,1,1)$&$48(N^2+2)$&$(N-2)_7$\\
+\hline
+$(2,2,1,1)$&$144(N^2+N+4)$&$(N-2)_8$\\
+\hline
+$(2,2,2,2)$&$432(3N^4+18N^3+81N^2+162N+136)$&$N(N+1)(N-2)_{10}$\\
+\hline
+\end{tabular}
+\end{center}
+
+These are to be compared with $\int_{O_N}|u_{11}u_{12}u_{21}u_{22}|^2=(N^2+4N+15)/((N-1)N(N+1)(N+2)(N+4)(N+6))$ from \cite{gco}, and $\int_{U_N}|u_{11}u_{12}u_{21}u_{22}|^2=(N^2+N+2)/((N-1)N^2(N+1)(N+2)(N+3))$ from \cite{uco}. As in \cite{gco,uco}, we obtain from this:
+
+\begin{theorem}
+The integrals of the moduli over $Sp_N$, with quaternionic entries, are not, in general, of the form $\lambda\mu^N\prod_i\Gamma(N/2+\alpha_i)^{\pm1}$, with $\lambda,\mu,\alpha_i$ real. For instance,
+$$\int_{Sp_N}|u_{11}u_{12}u_{21}u_{22}|^2du=\frac{8(2N^2-2N+3)}{(N-2)(N-1)N(N+1)(N+2)(N+3)},$$
+with the numerator being irreducible over $\mathbb Q$, its roots being $(1\pm i\sqrt{5})/2$.
+\end{theorem}
+
+\begin{proof}
+The formula follows from Theorem 3.2, the ${}_4F_3$ series having 2 terms. For a function $f$ of the above form, $f(N+2)/f(N)=\mu^2\prod_i(N/2+\alpha_i)^{\pm1}$ is a rational function with real zeros and poles, while for the above integral this quotient has the nonreal zeros $(-3\pm i\sqrt{5})/2$, which do not cancel, the other factors being linear.
+\end{proof}
+
+The symplectic $2\times2$ integrals are in fact unitary integrals in disguise. Consider the following integrals from \cite{uco}, over $U_K$, with an extra mixed factor:
+$$I_1^{U_K}(a,b,c,d)=\int_{U_K}|v_{11}|^{2a}|v_{12}|^{2c}|v_{21}|^{2b}|v_{22}|^{2d}v_{11}\bar{v}_{12}\bar{v}_{21}v_{22}\,dv$$
+
+These integrals are given in \cite{uco} by a ${}_4F_3$ formula, with parameters $M=K$, $h=2$, and the comparison with Theorem 3.2 at $\beta=4$, where $M=N-2$ and $h=2$ too, gives:
+
+\begin{theorem}
+For $N\geq4$ even, and any $a,b,c,d\in\mathbb N$, we have the formula
+$$\int_{Sp_N}|u_{11}|^{2a}|u_{12}|^{2c}|u_{21}|^{2b}|u_{22}|^{2d}du=-(N-3)(N-2)(N-1)\,I_1^{U_{N-2}}(a,b,c,d),$$
+with quaternionic entries on the left, relating the $2\times2$ integrals over $Sp_N$ and $U_{N-2}$.
+\end{theorem}
+
+\begin{proof}
+By \cite[Theorem 3.2]{uco} at $e=1$, with $N-2$ instead of $N$, the integral $I_1^{U_{N-2}}(a,b,c,d)$ is the constant $\varepsilon_1=-1/((N-3)(N-2)(N-1))$, times the prefactor $P$ and the ${}_4F_3$ series of Theorem 3.2 at $\beta=4$. Indeed, both formulae have $h=2$, $M=N-2$, the upper parameter $N-4$, the lower parameter $-1-a-c$, and the denominator $(N)_S$ in the prefactor.
+\end{proof}
+
+\section{Bistochastic groups}
+
+We discuss now the bistochastic groups, which are the following subgroups of $O_N,U_N$, with $\xi$ being the all-one vector of $\mathbb R^N$, or of $\mathbb C^N$:
+$$B_N=\{u\in O_N|u\xi=\xi\},\qquad C_N=\{u\in U_N|u\xi=\xi\}.$$
+
+Since $u\xi=\xi$ implies $u^*\xi=\xi$, the matrices in $B_N,C_N$ have all their row and column sums equal to $1$, and we have $B_N\simeq O_{N-1}$ and $C_N\simeq U_{N-1}$, via the restriction to $\xi^\perp$. However, the coordinates $u_{ij}$ are not compatible with these isomorphisms, and the integrals of the polynomials in these coordinates are of a different nature. We first have:
+
+\begin{proposition}
+For $p\leq N-1$, the first $p$ rows of a Haar matrix in $B_N$, or in $C_N$, are uniform on the manifold of $p\times N$ matrices satisfying
+$$XX^*=1,\qquad X\xi=\xi_p,$$
+with $\xi_p$ being the all-one vector of $F^p$, and this is the law of a Gaussian $p\times N$ matrix, conditioned by these equations.
+\end{proposition}
+
+\begin{proof}
+Writing $x_k=\xi/N+y_k$, the conditions become $y_k\perp\xi$ and $\langle y_k,y_l\rangle=\delta_{kl}-1/N$, the Gram matrix $1-J_p/N$ being invertible for $p\leq N-1$. Thus, the subgroup of $O_N$ or $U_N$ fixing $\xi$ acts transitively on our manifold, and as in the proof of Proposition 2.1, both the law of the first rows of $B_N,C_N$, and the conditional law of the Gaussian matrix, which is invariant under this subgroup, are the uniform law.
+\end{proof}
+
+The linear condition $X\xi=\xi_p$ can be implemented as well with Lagrange multipliers, namely with a vector $\eta\in F^p=\mathbb R^{\beta p}$, the corresponding tilt $e^{i\beta\langle\eta,X\xi\rangle_{\mathbb R}}$ factorizing over the columns. Each column becomes then a Gaussian vector with a complex mean, and the column factors are given by the following version of Definition 1.3:
+
+\begin{definition}
+For $c\in\mathbb N^{\beta p}$, $\Sigma\in M_{\beta p}(\mathbb C)$ symmetric, and $\mu\in\mathbb C^{\beta p}$, we set
+$$\gamma_c(\Sigma,\mu)=\sum_\pi\prod_{(r,s)\in\pi}\Sigma_{i_ri_s}\prod_{\{r\}\in\pi}\mu_{i_r},$$
+with the sum over the partitions $\pi$ of the multi-index $i=(1^{c_1},\ldots,(\beta p)^{c_{\beta p}})$ into blocks of size $1$ and $2$.
+\end{definition}
+
+By the Wick formula with a mean, for $\Sigma$ positive and $\mu$ real this is the moment $E[\prod_ly_l^{c_l}]$ of a Gaussian vector $y$ with mean $\mu$ and covariance $\Sigma$. At $p=1$ and $\beta=1$ we obtain the Hermite-type polynomials $\gamma_a(\sigma^2,\mu)=\sum_l\binom{a}{2l}(2l-1)!!\sigma^{2l}\mu^{a-2l}$, which are $i^{-a}\sigma^aHe_a(i\mu/\sigma)$, in terms of the Hermite polynomials $He_a$. We have:
+
+\begin{theorem}
+For $G=B_N,C_N$, with $\beta=1,2$, any $p\leq N-1$, and any product $f=\prod_jf_j$ of monomials in the real coordinates of the columns of the first $p$ rows,
+$$\int_Gf(u)du=\frac{\int\int e^{-\frac{i\beta}{2}tr(S)-i\beta\langle\eta,\xi_p\rangle_{\mathbb R}}\det(1-iS)^{-\beta N/2}e^{-\frac{\beta N}{2}\eta^t(1-iS^{\mathbb R})^{-1}\eta}\prod_j\gamma_{f_j}(\Sigma_S,\mu_{S\eta})\,d\eta dS}{\int\int e^{-\frac{i\beta}{2}tr(S)-i\beta\langle\eta,\xi_p\rangle_{\mathbb R}}\det(1-iS)^{-\beta N/2}e^{-\frac{\beta N}{2}\eta^t(1-iS^{\mathbb R})^{-1}\eta}\,d\eta dS}$$
+with $S\in M_p(F)$ Hermitian, $\eta\in\mathbb R^{\beta p}$, $\Sigma_S=\beta^{-1}(1-iS^{\mathbb R})^{-1}$ and $\mu_{S\eta}=i(1-iS^{\mathbb R})^{-1}\eta$, the integrals being taken first over $\eta$, and then over $S$, with a factor $e^{-\varepsilon||S||^2}$ inserted in both the numerator and the denominator, and with $\varepsilon\to0$.
+\end{theorem}
+
+\begin{proof}
+We proceed as in the proof of Theorem 1.5, with the extra Fourier variable $\eta$, dual to $X\xi$. For a column $x\in\mathbb R^{\beta p}$, with $A=1-iS^{\mathbb R}$, we have
+$$-\frac{\beta}{2}x^tAx+i\beta\eta^tx=-\frac{\beta}{2}(x-\mu)^tA(x-\mu)-\frac{\beta}{2}\eta^tA^{-1}\eta,$$
+with $\mu=iA^{-1}\eta$. Thus the tilted column is Gaussian, with mean $\mu$ and covariance $\Sigma_S$, and with normalization constant $\det(1-iS)^{-\beta/2}e^{-\beta\eta^tA^{-1}\eta/2}$, and the formula follows. The integrals in $\eta$ converge absolutely, because $Re(A^{-1})=(1+S^{\mathbb R}S^{\mathbb R})^{-1}$ is positive definite, and the justification of the limiting procedure in $S$ will be given in the proof of Theorem 4.4 below.
+\end{proof}
+
+The convention regarding $S$ is needed, because the integrals in $S$ do not always converge absolutely. Indeed, the integral of $|\det(1-iS)|^{-c}$ over the Hermitian matrices $S\in M_p(F)$ converges precisely when $c>1+\beta(p-1)$, by diagonalizing $S$, and bounding the Vandermonde factor, and in the above, with $f=1$, the joint integral in $(S,\eta)$ leads to $c=\beta(N-2)/2$. When this condition is satisfied, the damping factor is not needed, and the integrals can be taken in any order.
+
+The integral over $\eta$ can be computed, because the dependence on $\eta$ is Gaussian, up to polynomials. This amounts in conditioning the independent columns by their sum, and we obtain the following result, with $J_N$ being the all-one matrix:
+
+\begin{theorem}
+With the assumptions of Theorem 4.3, we have
+$$\int_Gf(u)du=\frac{\int e^{-\frac{i\beta}{2}tr(S(1-J_p/N))}\det(1-iS)^{-\beta(N-1)/2}E_S[f(Y)]\,dS}{\int e^{-\frac{i\beta}{2}tr(S(1-J_p/N))}\det(1-iS)^{-\beta(N-1)/2}\,dS},$$
+where $E_S$ is the Gaussian expectation for a $p\times N$ matrix $Y$ with mean $\xi_p\xi^t/N$, and covariance $\Sigma_S\otimes(1-J_N/N)$, the columns being correlated via the matrix $1-J_N/N$, and with the same convention regarding $S$, which can be dropped when $\beta(N-1)/2>1+\beta(p-1)$.
+\end{theorem}
+
+\begin{proof}
+With the notations from the proof of Theorem 4.3, the integral over $\eta$ of $e^{-i\beta\eta^tv-\frac{\beta N}{2}\eta^tA^{-1}\eta}$, with $v=\xi_p$ in real coordinates, is proportional to $\det(A)^{1/2}e^{-\beta v^tAv/(2N)}$, and since $v^tAv=p-i\xi_p^*S\xi_p$, this gives the weight in the statement. As for the integrand, the integral over $\eta$ of the product of the tilted column laws is the law of $N$ independent Gaussian columns of covariance $\Sigma_S$, conditioned to have sum $\xi_p$, which is the law in the statement. Regarding now the convention on $S$, conditionally on $X\xi=\xi_p$, the remaining components of the columns, in an orthonormal basis of $\xi^\perp$, form a standard Gaussian $p\times(N-1)$ matrix $Z$, and the condition becomes $ZZ^*=1-J_p/N$, which is positive definite. The Wishart density of $ZZ^*$ is smooth and positive there, and so is its product with the conditional moment of $f$. Now the Fourier inversion with the damping factor $e^{-\varepsilon||S||^2}$ convolves these 2 densities with an approximate identity, and their ratio converges to the conditional moment, as desired.
+\end{proof}
+
+At $p=1$ the integrals can be computed explicitly. Indeed, the multiplier $s$ is then a real number, the weight is $e^{-i\beta s(N-1)/(2N)}(1-is)^{-\beta(N-1)/2}$, and the Fourier transform of the Gamma laws gives a closed formula. Equivalently, a row of $B_N$ is of the form $\xi/N+rv$, with $r^2=(N-1)/N$, and with $v$ uniform on the unit sphere of $\xi^\perp$, which is the normalization of a Gaussian vector of covariance $1-J_N/N$. We obtain:
+
+\begin{theorem}
+For $a\in\mathbb N^N$ with sum $A$, and with $Q=1-J_N/N$, we have
+$$\int_{B_N}\prod_ju_{1j}^{a_j}\,du=\sum_{b\leq a}\prod_j\binom{a_j}{b_j}\cdot N^{B-A}\left(\frac{N-1}{N}\right)^{B/2}\frac{\gamma_b(Q)}{m_{N-1}^1(B/2)},$$
+with the sum over the vectors $b\in\mathbb N^N$ with $b_j\leq a_j$, whose sum $B$ is even.
+\end{theorem}
+
+\begin{proof}
+We write $u_{1j}=1/N+rv_j$, and expand the product. With $g$ being a standard Gaussian vector of $\mathbb R^N$, the vector $Qg$ is Gaussian of covariance $Q$, the vector $v=Qg/||Qg||$ is uniform on the unit sphere of $\xi^\perp$, and $||Qg||^2$ is a $\chi^2_{N-1}$ variable, independent of $v$. Thus $E[\prod_jv_j^{b_j}]=\gamma_b(Q)/m_{N-1}^1(B/2)$, which gives the result.
+\end{proof}
+
+The program bistochastic.py implements this formula, in exact arithmetic, and checks it against Monte Carlo simulations, and the agreement with Theorem 4.4 at $p=1$ follows from the formula $\int e^{-is\alpha}(1-is)^{-c-l}ds/\int e^{-is\alpha}(1-is)^{-c}ds=\alpha^l/(c)_l$, with $\alpha=(N-1)/(2N)$ and $c=(N-1)/2$. The same works for $C_N$, with complex Gaussian vectors.
+
+\section{Squares and Hadamard points}
+
+In this section we study the integrals of $\prod_{ij}u_{ij}^{2k}$ over the first $p$ rows of $B_N$, with $k\to\infty$. Their growth rate is the maximum of $\prod_{ij}u_{ij}^2$ on the first $p$ rows, and since the rows have norm $1$, by AM-GM this maximum is at most $N^{-pN}$, with equality precisely when all the entries are $\pm1/\sqrt{N}$. At $p=1$, the row sum being $1$, such a row exists precisely when $N$ is a square, and in general we have:
+
+\begin{theorem}
+The maximum of $\prod_ju_j^2$ over the vectors $u\in\mathbb R^N$, with $N\geq3$, satisfying $\sum_ju_j=1$ and $\sum_ju_j^2=1$, is the number
+$$M_N=\max_{1\leq b\leq N-2}\alpha_b^{2(N-b)}\beta_b^{2b},\qquad N\alpha_b=1+\sqrt{\frac{(N-1)b}{N-b}},\qquad N\beta_b=\sqrt{\frac{(N-1)(N-b)}{b}}-1,$$
+the maximum points having $N-b$ entries $\alpha_b$, and $b$ entries $-\beta_b$, where the optimal $b$ is unique, and is the integer closest to $(N-\sqrt{N})/2$. We have $M_N\leq N^{-N}$, with equality if and only if $N$ is a square, and $\lim_kI_1(k)^{1/k}=M_N$.
+\end{theorem}
+
+\begin{proof}
+At a maximum point the entries are nonzero, and the Lagrange equations read $2/u_j=\lambda+2\mu u_j$, so the entries are roots of $2\mu u^2+\lambda u-2=0$. If $\mu\leq0$ all the entries have the same sign, or are equal, and this contradicts $\sum_ju_j=1$ and $\sum_ju_j^2=1$, for $N\geq2$. Thus $\mu>0$, and the entries take 2 values $\alpha>0$ and $-\beta<0$, with multiplicities $N-b$ and $b$. The conditions $(N-b)\alpha-b\beta=1$ and $(N-b)\alpha^2+b\beta^2=1$ give then $Nb\beta^2+2b\beta-(N-b-1)=0$, whose positive solution is $\beta_b$, and then $\alpha=\alpha_b$, with $\beta_b>0$ requiring $b\leq N-2$. The equality case is clear from AM-GM, and the last assertion holds because the $L^k$ norms converge to the sup norm. As for the optimal $b$, allow $b$ to be real, with $0<b<N-1$, and set $a=N-b$, $z=\beta_b/\alpha_b$ and $L=2a\log\alpha_b+2b\log\beta_b$. We have $\alpha_b'=(\alpha_b+\beta_b)/(2a)$ and $\beta_b'=-(\alpha_b+\beta_b)/(2b)$, and so
+$$L'=2\log z+z-\frac{1}{z},\qquad-L''=\left(2+z+\frac{1}{z}\right)\left(\frac{1+z^{-1}}{2b}+\frac{1+z}{2a}\right).$$
+
+Thus $L$ is strictly concave, with maximum at $b_0=(N-\sqrt{N})/2$, where $z=1$. For $N\geq100$, on the interval $|b-b_0|\leq1$ we have $|\log z|\leq6/N$, and $e^{-9/N}\leq-L''N/16\leq e^{9/N}$. Since $b_0$ is never a half-integer, and its distance to the half-integers is at least $1/(4\sqrt{N}+2)$, integrating these bounds shows that the closest integer to $b_0$ wins, uniquely. For $3\leq N<100$, the program rounding.py checks this in exact integer arithmetic, by bounding the radicals between consecutive multiples of $2^{-64}$.
+\end{proof}
+
+For instance at $N=3$ we have $b=1$, $\alpha=2/3$, $\beta=1/3$, so $M_3=16/729$, and at $N=5$ we have $b=1$, $\alpha=2/5$, $\beta=3/5$, so $M_5=2^8\cdot3^2/5^{10}$. The program bistochastic.py confirms Theorem 5.1 by numerical maximization. Here are the normalized maxima $N^NM_N$, with the squares, where this number is $1$, in magenta:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.36,yscale=6]
+\draw[->] (2,0.55) -- (42,0.55) node[right] {$N$};
+\draw[->] (2,0.55) -- (2,1.06);
+\foreach \y in {0.6,0.7,0.8,0.9,1} \draw (1.8,\y) -- (2,\y) node[left] {\small$\y$};
+\foreach \x in {10,20,30,40} \draw (\x,0.545) -- (\x,0.55) node[below] {\small$\x$};
+\draw[magenta!30,dashed] (2,1) -- (42,1);
+\foreach \x/\y in {3/0.5926,5/0.7373,6/0.9231,7/0.9587,8/0.8234,10/0.8539,11/0.9802,12/0.9488,13/0.9409,14/0.9898,15/0.8972,17/0.9079,18/0.9931,19/0.9552,20/0.9768,21/0.9827,22/0.9557,23/0.9962,24/0.9323,26/0.9370,27/0.9970,28/0.9634,29/0.9895,30/0.9813,31/0.9788,32/0.9924,33/0.9660,34/0.9983,35/0.9519,37/0.9543,38/0.9985,39/0.9704,40/0.9946} \fill[blue] (\x,\y) circle (0.25 and 0.015);
+\foreach \x in {4,9,16,25,36} \fill[magenta] (\x,1) circle (0.3 and 0.018);
+\end{tikzpicture}
+\end{center}
+
+Since $L(b_0)=-N\log N$, the curvature bounds in the above proof give the following estimate, $\log(N^NM_N)=-8\delta_N^2(1+O(1/N))/N$, with $\delta_N$ being the distance from $(N-\sqrt{N})/2$ to the closest integer, so that $N^NM_N\to1$, the convergence being modulated by the arithmetic of $N$. In order to get the exact asymptotics, we need the Hessian at the maximum points:
+
+\begin{proposition}
+At a maximum point as above, the Hessian of $F(u)=\sum_j\log u_j^2$ on the sphere of $\xi/N+\xi^\perp$ formed by the rows of $B_N$ has eigenvalues
+$$-\lambda_+=-\frac{2(\alpha+\beta)}{\alpha^2\beta},\qquad-\lambda_-=-\frac{2(\alpha+\beta)}{\alpha\beta^2},$$
+with multiplicities $N-b-1$ and $b-1$, where $\alpha=\alpha_b$ and $\beta=\beta_b$. In particular, the maximum points are nondegenerate.
+\end{proposition}
+
+\begin{proof}
+From $2/\alpha=\lambda+2\mu\alpha$ and $-2/\beta=\lambda-2\mu\beta$ we obtain $\mu=1/(\alpha\beta)$, and the Hessian of the Lagrangian is the diagonal matrix with entries $-2/u_j^2-2\mu$, which are the above numbers. The tangent space is formed by the vectors $v$ with $\sum_jv_j=0$ and $\sum_ju_jv_j=0$, which means that the sums of the entries of $v$ over the 2 classes of indices both vanish, and this gives the result.
+\end{proof}
+
+Here is the maximum point at $N=10$, where $b=3$, $\alpha=0.2964$ and $\beta=0.3583$, along with the flat vector $\pm1/\sqrt{10}=\pm0.3162$, which would be the maximum point if $10$ were a square:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.9,yscale=5]
+\draw[magenta!40] (0.3,0) -- (10.7,0);
+\foreach \x in {1,2,3,4,5,6,7} {\fill[magenta] (\x-0.3,0) rectangle (\x+0.3,0.2964); \draw[blue,dashed] (\x-0.4,0.3162) -- (\x+0.4,0.3162);}
+\foreach \x in {8,9,10} {\fill[magenta!60] (\x-0.3,0) rectangle (\x+0.3,-0.3583); \draw[blue,dashed] (\x-0.4,-0.3162) -- (\x+0.4,-0.3162);}
+\node[left] at (0.3,0.2964) {\small$\alpha$};
+\node[left] at (0.3,-0.3583) {\small$-\beta$};
+\end{tikzpicture}
+\end{center}
+
+With these ingredients, Laplace's method on the sphere \cite{won} gives the exact asymptotics of the one-row integrals. With $|S^{m-1}|=2\pi^{m/2}/\Gamma(m/2)$, we have:
+
+\begin{theorem}
+For $N\geq3$ we have, with $k\to\infty$,
+$$\int_{B_N}\prod_ju_{1j}^{2k}\,du=c_NM_N^kk^{-(N-2)/2}\left(1+O\Big(\frac{1}{k}\Big)\right),\qquad c_N=\frac{\nu_N(2\pi)^{(N-2)/2}}{|S^{N-2}|r^{N-2}\sqrt{\lambda_+^{N-b-1}\lambda_-^{b-1}}},$$
+where $r^2=(N-1)/N$, $b$ is the optimal value from Theorem 5.1, and $\nu_N=\binom{N}{b}$ is the number of maximum points. For instance $c_3=1/\sqrt{2\pi}$ and $c_4=1/6$.
+\end{theorem}
+
+\begin{proof}
+The first row of $B_N$ is uniform on the sphere of radius $r$ centered at $\xi/N$ in the affine hyperplane $\xi/N+\xi^\perp$, which has dimension $N-2$ and volume $|S^{N-2}|r^{N-2}$. By Theorem 5.1, the maximum points of $F$ are the $\nu_N$ vectors obtained by choosing the positions of the $b$ negative entries, and by Proposition 5.2 they are nondegenerate. Thus Laplace's method applies, and gives the result.
+\end{proof}
+
+The program bistochastic.py checks this formula against numerical quadrature on the circle at $N=3$ and on the 2-sphere at $N=4$, up to $k=800$, the ratio being $1+O(1/k)$, as it should. Here are the constants, and the normalized growth rates:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$N$&3&4&5&6&7&8&9&10\\
+\hline
+$b$&1&1&1&2&2&3&3&3\\
+\hline
+$N^NM_N$&0.59259&1&0.73728&0.92306&0.95868&0.82341&1&0.85386\\
+\hline
+$c_N$&0.39894&0.16667&0.05863&0.05276&0.02420&0.01644&0.00868&0.00388\\
+\hline
+\end{tabular}
+\end{center}
+
+Let us discuss now the case of several rows. Here the arithmetic becomes that of the Hadamard matrices in bistochastic form, see \cite{bis}, and we have the following result:
+
+\begin{proposition}
+For $p=2,3$ and $N\geq p+1$, there exist $p$ orthonormal vectors in $\mathbb R^N$, with all entries $\pm1/\sqrt{N}$, and with all sums equal to $1$, if and only if $N=4m^2$, with $m\in\mathbb N$.
+\end{proposition}
+
+\begin{proof}
+Let $N=n^2$, which is needed, by the case $p=1$. For $p=2$, let $c_{\pm\pm}$ be the numbers of columns of each sign type. The conditions on the sums and on the scalar product give $c_{++}=(N+2n)/4$, $c_{+-}=c_{-+}=N/4$ and $c_{--}=(N-2n)/4$, which are integers precisely when $n$ is even. For $p=3$, with $T$ being the sum of the products of the 3 entries of the columns, over the columns, scaled by $N^{3/2}$, the number of columns of sign type $s\in\{\pm1\}^3$ is
+$$c_s=\frac{N+n(s_1+s_2+s_3)+Ts_1s_2s_3}{8},$$
+and these numbers are integers $\geq0$ for a suitable $T$, namely $T=n^2+n$ modulo $8$, with $n-N\leq T\leq N-3n$, precisely when $n$ is even, a solution being then $T=n-N$.
+\end{proof}
+
+The program hadamard.py constructs such triples of vectors, for $N=4,16,36,64$. As for the case $p=N$, this is the existence question for the Hadamard matrices in bistochastic form, see \cite{bis}. Here are the normalized maxima for the first 2 rows of $B_N$, computed by numerical maximization with hadamard.py, the value at $N=4$ being $1$, as it should, and the next such value appearing at $N=16$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$N$&3&4&5&6&7&8&9&10&11&12\\
+\hline
+$N^{2N}\max$&0.3512&1&0.5436&0.5068&0.6322&0.6493&0.8822&0.6311&0.9018&0.8888\\
+\hline
+\end{tabular}
+\end{center}
+
+The value at $N=6$ is the normalized maximum $(729/1024)^2$ for the first 3 rows of $O_6$, found in \cite{gco}, and this is not a coincidence. We have the following simple observation, relating the rows of $B_N$ to the rows of $O_N$:
+
+\begin{proposition}
+Let $u_1,\ldots,u_p$ be the first $p$ rows of a matrix in $B_N$, and $\varepsilon\in\{\pm1\}^N$ with $\sum_j\varepsilon_ju_{kj}=0$ for any $k$. Then the vectors $\xi/\sqrt{N},\varepsilon u_1,\ldots,\varepsilon u_p$, with $\varepsilon u_k=(\varepsilon_ju_{kj})_j$, are the first $p+1$ rows of a matrix in $O_N$. Conversely, if $\xi/\sqrt{N},v_1,\ldots,v_p$ are the first $p+1$ rows of a matrix in $O_N$, and $\varepsilon\in\{\pm1\}^N$ satisfies $\sum_j\varepsilon_jv_{kj}=1$ for any $k$, then $\varepsilon v_1,\ldots,\varepsilon v_p$ are the first $p$ rows of a matrix in $B_N$.
+\end{proposition}
+
+\begin{proof}
+Multiplying the columns by signs preserves the scalar products between the rows, and the conditions on $\varepsilon$ state that the new rows are orthogonal to $\xi$, in the first case, and have sums $1$, in the second case.
+\end{proof}
+
+The maximum points for 3 rows of $O_N$ with $N=2M$, $M$ odd, are described in \cite{gco}: up to signed permutations, the first row is $\xi/\sqrt{N}$, and the other 2 rows $x,y$ satisfy $y=x$ on a set of size $q$ and $y=-x$ on a set of size $N-q$, with $q=M\pm1$, and $x$ having $q/2$ entries $\pm1/\sqrt{2q}$ of each sign on the first set, and similarly on the second set. Changing the signs on the first set so as to get sums $1$ is possible when $\sqrt{2q}$ is an integer, that is when $q=2m^2$, and we obtain in this way:
+
+\begin{proposition}
+Assume that $N=4m^2\pm2$, with $N\geq6$. Then the first $2$ rows of $B_N$ satisfy
+$$\max\prod_{ij}u_{ij}^2\geq\frac{1}{N^{2N}}\left(\frac{M^{2M}}{(M-1)^{M-1}(M+1)^{M+1}}\right)^2,$$
+with $M=N/2$, the right hand side being $N^N$ times the maximum for the first $3$ rows of $O_N$ from \cite{gco}. At $N=6$, a point achieving this bound is given by the rows $(-a,-a,a,a,b,b)$ and $(a,a,-a,-a,b,b)$, with $a=1/(2\sqrt{2})$ and $b=1/2$.
+\end{proposition}
+
+\begin{proof}
+With $q=2m^2\in\{M-1,M+1\}$, we take on the first set $q/2+m$ entries $1/\sqrt{2q}$ and $q/2-m$ entries $-1/\sqrt{2q}$ for both rows, so that both sums are $2m/\sqrt{2q}=1$, and on the second set the entries of $x,-x$ from \cite{gco}, with sum $0$. By Proposition 5.5 these are 2 rows of $B_N$, and the product of their squared entries is the one for the rows $x,y$, which gives the result.
+\end{proof}
+
+The numbers in question are $N=6,14,18,34,38,62,66,\ldots$ and the program hadamard.py checks the above construction for $N=6,14,18,34,38$, and finds that the resulting points are local maxima. In fact, the bound is sharp, and is an upper bound for all $N=2$ modulo $4$, with $N\geq6$. We first have:
+
+\begin{lemma}
+Let $N=2M$, and $u_1,u_2$ be the first $2$ rows of a matrix in $B_N$, with all entries nonzero. Set $X=\sqrt{N}u_1$, $Y=\sqrt{N}u_2$, $U=(X+Y)/2$, $V=(X-Y)/2$, and let $P,Q$ be the sets of indices with $X_jY_j>0$ and $X_jY_j<0$, with $k=|P|$. Then
+$$\prod_j|X_jY_j|\leq\left(\frac{M}{k}\right)^k\left(\frac{M}{2M-k}\right)^{2M-k},$$
+the right hand side decreasing strictly with $|k-M|$. Also, $\sum_jU_j=\sqrt{2M}$, $\sum_jV_j=0$ and $\sum_jU_j^2=\sum_jV_j^2=M$.
+\end{lemma}
+
+\begin{proof}
+The formulae for $U,V$ follow from $\sum_jX_j=\sum_jY_j=\sqrt{N}$, $\sum_jX_j^2=\sum_jY_j^2=N$ and $\sum_jX_jY_j=0$. The last condition shows that the sums of $|X_jY_j|$ over $P$ and over $Q$ are equal, and so are both at most $M$, by Cauchy-Schwarz. Thus AM-GM on $P$ and on $Q$ gives the bound, and the monotonicity follows from the concavity of $x\to x\log(M/x)$.
+\end{proof}
+
+When $k=M\pm1$ the bound is precisely the number in Proposition 5.6, and when $|k-M|\geq2$ the bound is smaller. The case $k=M$, which would give the bigger number $1$, must be excluded, and this can be done by using the parity of $M$. The result is as follows:
+
+\begin{theorem}
+Let $N=2M$, with $M\geq3$ odd. Then the first $2$ rows of $B_N$ satisfy
+$$N^{2N}\max\prod_{ij}u_{ij}^2\leq\left(\frac{M^{2M}}{(M-1)^{M-1}(M+1)^{M+1}}\right)^2,$$
+with equality precisely when $N=4m^2\pm2$, the maximum points being then, up to permutations of the columns, of the form constructed in the proof of Proposition 5.6.
+\end{theorem}
+
+\begin{proof}
+We use the notations from Lemma 5.7. Equality at $k=M\pm1$ requires equality in Cauchy-Schwarz and in AM-GM, so $|X_j|=|Y_j|$, constant on $P$ and on $Q$, and so $Y=X$ on $P$, $Y=-X$ on $Q$, with $\sum_PX_j=\sqrt{N}$ and $\sum_QX_j=0$. On $P$ the entries have modulus $\sqrt{M/k}$, so the difference between the numbers of positive and negative entries is $\sqrt{2k}$, and so $k=2m^2$, while on $Q$ these numbers are equal. This gives the equality cases. It remains to prove that at $k=M$ we have $F>D_M$, where
+$$F=-\sum_j\log|X_jY_j|,\qquad D_M=(M+1)\log\Big(1+\frac{1}{M}\Big)+(M-1)\log\Big(1-\frac{1}{M}\Big).$$
+
+So, assume $k=M$ and $F\leq D_M$. Set $f(s)=s^2-1-2\log s$, which is $\geq(s-1)^2$, and $w_j=\sqrt{U_j^2-V_j^2}$ on $P$. Using $|X_jY_j|=w_j^2$ on $P$, and $|X_jY_j|\leq V_j^2$ on $Q$, along with the formulae for the squared norms, we obtain
+$$F\geq\sum_Pf(w_j)+2\sum_PV_j^2+\sum_Qf(|V_j|)+\sum_QU_j^2.$$
+
+Since $|Q|=M$ is odd, after exchanging the rows if necessary we have $\sum_Q sgn(V_j)\geq1$. Let $t>0$ with $\tanh t=1/(2M)$, and $s=\sinh t$. We add $4s\sum_jV_j=0$ to the above, complete the square on $P$, and use the fact that on $Q$ the minimum of $f(|v|)+4sv$ at fixed sign $\epsilon$ is attained at $v=\epsilon e^{-\epsilon t}$, with value $-2s^2+\epsilon(\sinh(2t)+2t)$. Since $\sinh(2t)=4Ms^2$, we obtain
+$$\sum_Pf(w_j)+\sum_QU_j^2+2\sum_P(V_j+s)^2\leq D_M-2t=\Delta_M.$$
+
+The series $D_M=\sum_{l\geq1}M^{1-2l}/(l(2l-1))$ and $2t=2\,{\rm artanh}(1/(2M))$ give $D_M<0.35$ and $\Delta_M<1/(10M^3)$. Since $f(1/2)>0.35$, we have $w_j>1/2$ on $P$, and $(\sum_PV_j^2)^{1/2}\leq\sqrt{M}s+\sqrt{\Delta_M/2}<0.59/\sqrt{M}$. Now on $P$ we have $|U_j|-w_j=V_j^2/(|U_j|+w_j)\leq V_j^2$, and by Cauchy-Schwarz, the odd integer $l=\sum_Psgn(U_j)$ satisfies
+$$|\sqrt{2M}-l|\leq\sqrt{2M\Delta_M}+\sum_PV_j^2<\frac{0.8}{M}.$$
+
+But the distance from $\sqrt{2M}$ to the odd integers is at least $1/(2\sqrt{2M}+1)>0.8/M$ for $M\geq7$, and is $3-\sqrt{6}$ and $\sqrt{10}-3$ for $M=3,5$, which is a contradiction.
+\end{proof}
+
+Thus, the 2-row integrals over $B_N$ and the 3-row integrals over $O_N$ have the same growth rate, up to the factor $N^N$, at $N=4m^2\pm2$, and also at $N=4m^2$, where both normalized maxima are $1$. For the other values of $N=2$ modulo $4$, the rate over $B_N$ is strictly smaller. For the other values of $N$, the rates differ, as in the above table, with $N^{2N}\max$ being bigger than the normalized 3-row maximum $0.62464,0.72742,0.74996$ of $O_N$ at $N=7,9,11$, and smaller than $0.66851$ at $N=10$.
+
+Regarding now $C_N$ and $Sp_N$, the situation here is similar to the one for $U_N$, studied in \cite{uco}, because the Hadamard bound is always attained. Indeed, by the results of Idel and Wolf \cite{iwo}, any unitary matrix can be put in bistochastic form, by multiplying it by diagonal unitaries, and applying this to the Fourier matrix $F_N$ gives a point of $C_N$ with all entries of modulus $1/\sqrt{N}$. For $Sp_N$, with $N=2n$, we can use the quaternionic matrix $F_n(1+j)/\sqrt{2n}$, whose entries $w^{ab}(1+j)/\sqrt{2n}$ correspond to $2\times2$ complex blocks with all entries of modulus $1/\sqrt{N}$, as checked by hadamard.py. We conclude:
+
+\begin{theorem}
+The integrals $I_p(k)$ of $\prod_{i\leq p}\prod_j|u_{ij}|^{2k}$ over the first $p$ rows satisfy:
+\begin{enumerate}
+\item For $B_N$ with $N\geq3$, we have $\lim_kI_p(k)^{1/k}=N^{-pN}$ if and only if $N$ is a square at $p=1$, and if and only if $N=4m^2$ at $p=2,3$.
+
+\item For $C_N$ and $Sp_N$, with complex entries, we have $\lim_kI_p(k)^{1/k}=N^{-pN}$, for any $p\leq N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+This follows from Theorem 5.1, Proposition 5.4 and the above discussion, the limits being the maxima, because the $L^k$ norms converge to the sup norm.
+\end{proof}
+
+
+\section{Reflection groups}
+
+We discuss now the reflection groups $H_N^s=\mathbb Z_s\wr S_N$, with $s\in\{1,2,\ldots,\infty\}$, formed by the monomial $N\times N$ matrices having $s$-th roots of unity as entries. At $s=1,2,\infty$ we obtain the symmetric group $S_N$, the hyperoctahedral group $H_N$, and the group $K_N=\mathbb T\wr S_N$. We will discuss as well the quaternionic version $SU_2\wr S_n\subset Sp_N$, with $N=2n$, formed by the monomial quaternionic matrices having unit quaternions as entries.
+
+Here the Gaussian variables are no longer adapted, the entries being discrete, or of modulus $0,1$, and must be replaced by compound Poisson variables. Given a compact group $\Gamma$, which is $\mathbb Z_s$, $\mathbb T$ or $SU_2$, we denote by $\pi_\Gamma$ the law of $\sum_{r=1}^cg_r$, with $c\sim Poisson(1)$, and with $g_r$ independent Haar variables on $\Gamma$, and we call $c$ the count. We have:
+
+\begin{proposition}
+Let $X$ be a $p\times N$ matrix with independent entries following the law $\pi_\Gamma$, and let $C$ be its count matrix. Conditionally on $CC^t=1$, the matrix $X$ is distributed as the first $p$ rows of a Haar matrix in $\Gamma\wr S_N$.
+\end{proposition}
+
+\begin{proof}
+Since $C$ has entries in $\mathbb N$, the condition $CC^t=1$ means that each row of $C$ has exactly one nonzero entry, equal to $1$, these entries being on different columns. All these matrices $C$ have the same probability, $e^{-pN}$, and given $C$, the nonzero entries of $X$ are single jumps, which are independent Haar variables on $\Gamma$. This is the law of the first $p$ rows of $\Gamma\wr S_N$.
+\end{proof}
+
+At $s=1$ the law $\pi_\Gamma$ is the Poisson law, and at $s=2$ it is the symmetric Poisson law, which is the law of the difference of 2 independent $Poisson(1/2)$ variables. The moments of these laws are given by:
+
+\begin{proposition}
+The moments of a variable $x\sim\pi_\Gamma$ with $\Gamma=\mathbb Z_s$ are given by
+$$E[x^a\bar{x}^b]=\#\Big\{\pi\in P(a+b)\Big|\text{each block of $\pi$ is balanced modulo $s$}\Big\},$$
+where a block is called balanced modulo $s$ when its numbers of $x$ and $\bar{x}$ variables are equal modulo $s$. In particular, at $s=1$ the moments are the Bell numbers $1,1,2,5,15,52,203,\ldots$
+\end{proposition}
+
+\begin{proof}
+The mixed cumulants of a compound Poisson variable are the corresponding moments of the jumps, here $\int_{\mathbb Z_s}g^a\bar{g}^b\,dg$, which is $1$ when $a=b$ modulo $s$, and $0$ otherwise, and the moment-cumulant formula gives the result.
+\end{proof}
+
+The program reflection.py checks this formula against a direct computation, with a parameter $\lambda$ for the Poisson law, the general formula being a sum of the numbers $\lambda^{|\pi|}$. Regarding now the conditioning, the condition $CC^t=1$ amounts in saying that the row sums of $C$ are $1$, and that the column sums of $C$ are at most $1$. The second condition is local in the columns, and the first one can be implemented with multipliers $\theta\in\mathbb T^p$, and we obtain:
+
+\begin{theorem}
+For $G=\Gamma\wr S_N$, and any function $f=\prod_jf_j$ on the first $p$ rows, with $f_j$ integrable, depending on the column $j$,
+$$\int_Gf(u)du=\frac{\int_{\mathbb T^p}e^{-i\sum_k\theta_k}\prod_j\Phi_j(\theta)\,d\theta}{\int_{\mathbb T^p}e^{-i\sum_k\theta_k}\Phi_0(\theta)^N\,d\theta},\qquad\Phi_j(\theta)=f_j(0)+\sum_ke^{i\theta_k}\int_\Gamma f_j(ge_k)\,dg,$$
+where $\Phi_0$ corresponds to $f_j=1$. Equivalently, the integral is the coefficient of $z_1\ldots z_p$ in $\prod_j\Phi_j(z)$, divided by $N!/(N-p)!$, with $z_k=e^{i\theta_k}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition 6.1, the integral is the conditional expectation of $f(X)$ given $CC^t=1$. By Fourier inversion on the integer row sums of $C$, this is the ratio of the integrals over $\mathbb T^p$ of $e^{-i\sum_k\theta_k}E[f(X)1_{\{C^t\xi_p\leq1\}}e^{i\langle\theta,C\xi\rangle}]$ and of the same quantity with $f=1$. These expectations factorize over the columns, and since a column with count sum at most $1$ is either $0$, or a single jump $ge_k$, the column factors are $e^{-p}\Phi_j(\theta)$. Finally, the coefficient of $z_1\ldots z_p$ in $(1+\sum_kz_k)^N$ is $N!/(N-p)!$.
+\end{proof}
+
+The program reflection.py checks this formula against a brute force computation over $S_4$ and $H_3^s$, with $s=2,3$. In the square case $p=N$ the condition on the column sums becomes linear too, and the entries become independent, conditionally on the multipliers. With $T_{ab}(z)=\sum_\pi z^{|\pi|}$, the sum being over the partitions of $a+b$ points whose blocks are balanced modulo $s$, which at $s=1$ are the Touchard polynomials, we have:
+
+\begin{theorem}
+For $G=H_N^s$ and any exponents $a_{ij},b_{ij}\in\mathbb N$ we have
+$$\int_G\prod_{ij}u_{ij}^{a_{ij}}\bar{u}_{ij}^{b_{ij}}\,du=\frac{\int_{\mathbb T^{2N}}e^{-i\sum_k(\theta_k+\varphi_k)}\prod_{ij}e^{z_{ij}}T_{a_{ij}b_{ij}}(z_{ij})\,d\theta d\varphi}{\int_{\mathbb T^{2N}}e^{-i\sum_k(\theta_k+\varphi_k)}\prod_{ij}e^{z_{ij}}\,d\theta d\varphi},$$
+with $z_{ij}=e^{i(\theta_i+\varphi_j)}$, the variables $\theta,\varphi$ being the multipliers for the row and column sums of the count matrix.
+\end{theorem}
+
+\begin{proof}
+At $p=N$ the condition $CC^t=1$ means that $C$ is a permutation matrix, that is, that all its row and column sums are $1$. By Fourier inversion, the integral is the ratio of the integrals over $\mathbb T^{2N}$ of $e^{-i\sum_k(\theta_k+\varphi_k)}\prod_{ij}E[x_{ij}^{a_{ij}}\bar{x}_{ij}^{b_{ij}}e^{i(\theta_i+\varphi_j)c_{ij}}]$, and of the same quantity with all exponents $0$. Now the tilt $e^{i\psi c}$ transforms the count law $Poisson(1)$ into $e^{z-1}$ times the formal Poisson law of parameter $z=e^{i\psi}$, and Proposition 6.2, with a parameter, gives $E[x^a\bar{x}^be^{i\psi c}]=e^{z-1}T_{ab}(z)$.
+\end{proof}
+
+Summarizing, the reflection groups are covered by the same method, with the Gaussian law replaced by compound Poisson laws, the quadratic multipliers by multipliers on tori, and the Wick formula, which is a sum over pairings, by sums over partitions. For $SU_2\wr S_n$ the same works, with $\Gamma=SU_2$, with quaternionic columns, and with $n$ instead of $N$ in the above, the column factors being given by the moments of the unit quaternions.
+
+
+\section{Easiness and super-easiness}
+
+In this section we discuss the algebraic aspects. All the groups considered in this paper, except for $SU_2\wr S_n$, which requires decorated blocks, see \cite[Theorem 10.2]{sew}, are easy \cite{bsp}, or super-easy \cite{sew}, meaning that their Tannakian categories are spanned by maps $T_\pi$ associated to partitions $\pi$ belonging to a category of partitions $D$. For the easy ones, the Weingarten formula is as follows, with $W_{kN}$ being the inverse of the Gram matrix $N^{|\pi\vee\sigma|}$ of the partitions in $D(k)$, and with $k$ being a colored integer in the unitary cases:
+$$\int_Gu_{i_1j_1}\ldots u_{i_kj_k}\,du=\sum_{\pi,\sigma\in D(k)}\delta_\pi(i)\delta_\sigma(j)W_{kN}(\pi,\sigma)$$
+
+The categories are $P_2$ for $O_N$, the category $P_{12}$ of the partitions into blocks of size $1$ and $2$ for $B_N$, the category $P_{even}$ for $H_N$, the category $P$ of all partitions for $S_N$, and, for $H_N^s$, the category $P^s$ of the partitions whose blocks are balanced modulo $s$, in the sense of Proposition 6.2, see \cite{bbc,bsp}. In the unitary cases $U_N,C_N$ we have the matching versions of $P_2,P_{12}$. As for $Sp_N$, this is super-easy, with parity $\varepsilon=-1$, the loop being worth $-N$, and with symplectic Kronecker symbols, the Gram matrix being given by the signed symplectic rule \cite{sew}. Here is the dictionary:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+group&partitions&law of the entries&conditioning\\
+\hline
+$O_N,U_N$&pairings&Gaussian&Gram matrix\\
+\hline
+$B_N,C_N$&singletons and pairings&Gaussian with mean&Gram matrix, row sums\\
+\hline
+$Sp_N$&pairings, with $\varepsilon=-1$&quaternionic Gaussian&quaternionic Gram matrix\\
+\hline
+$H_N^s$&blocks balanced modulo $s$&compound Poisson&count matrix\\
+\hline
+$S_N$&all partitions&Poisson&count matrix\\
+\hline
+\end{tabular}
+\end{center}
+
+The first observation is that the laws of the entries are precisely those whose cumulants are nonzero for the block types allowed in $D$, namely order $2$ for the Gaussian law, orders $1,2$ for the Gaussian law with mean, and all the balanced orders for the compound Poisson laws, so that the column factors in Theorems 1.4, 4.3 and 6.4 are sums over the partitions in $D$ of the indices of the column. These laws are also related to the laws of the truncated characters of $G$, with $N\to\infty$, see \cite{bbc,bsp}, but only loosely: for instance the truncated character of $B_N$, at proportion $t$, becomes a real Gaussian of mean $t$ and variance $t$, while the complex means in Theorem 4.3 are only formal Wick parameters. The second observation is that the generators of $D$ correspond to the conditions: the pairings correspond to the Gram matrix, the singletons to the row sums, and the blocks of size $4$, or balanced modulo $s$, to the discreteness of the jumps. As an illustration, we have:
+
+\begin{proposition}
+Let $X$ be a $p\times N$ matrix with independent entries following the symmetric Poisson law, with count matrix $C$. Conditionally on $CC^t=1$ and $X\xi=\xi_p$, the matrix $X$ is distributed as the first $p$ rows of $S_N$. Thus $S_N=B_N\cap H_N$ corresponds to $P=\langle P_{12},P_{even}\rangle$.
+\end{proposition}
+
+\begin{proof}
+By Proposition 6.1, conditionally on $CC^t=1$ the matrix $X$ is distributed as the first $p$ rows of $H_N$, and the extra condition $X\xi=\xi_p$ forces all the nonzero entries to be $1$. The resulting law is the uniform law on the injections, which is the law of the first $p$ rows of $S_N$.
+\end{proof}
+
+In the symplectic case, the column factors involve the pseudo-covariance $E[zz^t]$, coming from the antisymmetric multipliers dual to $YJY^t=0$, as explained after Proposition 2.1, and these are the analytic counterparts of the strings joining $u$ to $u$, weighted by the entries of $J$, in the symplectic Kronecker symbols. The parity $\varepsilon=-1$ appears in the conditioning via the fact that the quaternionic Gram matrix, written in complex terms, has an antisymmetric part, and this is the Gaussian shadow of the super-space point of view of \cite{sew}, where $Sp_N$ is the orthogonal group in dimension $-N$.
+
+The third observation, which is the key one, is that the Gaussian conditioning formula is the Weingarten formula summed over the row side. Indeed, given a multi-index $j$, we have $\delta_\sigma(j)=1$ precisely when $\sigma\leq\ker j$, so the Weingarten formula reads $\sum_{\sigma\leq\ker j}\sum_\pi\delta_\pi(i)W_{kN}(\pi,\sigma)$, while in the conditioning formula, by expanding the column factors via the Wick formula, we obtain as well a sum over the partitions $\sigma\in D(k)$ with $\sigma\leq\ker j$, of certain multiplier integrals. By M\"obius inversion, we obtain:
+
+\begin{theorem}
+For $G=O_N,B_N$, with $N\geq k/2$ and $N\geq k$ respectively, and with the assumptions of Theorem 1.5 for $O_N$, and the convention of Theorem 4.3 for $B_N$, for any $i\in\{1,\ldots,p\}^k$, and any partition $\sigma\in D(k)$, we have
+$$\sum_{\pi\in D(k)}\delta_\pi(i)W_{kN}(\pi,\sigma)=\frac{\int\int w(S,\eta)\prod_{(r,s)\in\sigma}(\Sigma_S)_{i_ri_s}\prod_{\{r\}\in\sigma}(\mu_{S\eta})_{i_r}\,dSd\eta}{\int\int w(S,\eta)\,dSd\eta},$$
+with $w(S,\eta)$ being the weight in Theorem 1.5, or in Theorem 4.3, there being no $\eta$ and no singletons for $O_N$. The same holds for $U_N,C_N$, with complex covariances. Thus, the Weingarten function summed over the row side is a multiplier integral, and at $p=2$, for $O_N$, and with the normalization of Theorem 2.2, a Beta integral.
+\end{theorem}
+
+\begin{proof}
+For a fixed $i$, both the Weingarten formula and the conditioning formula express the integral of $\prod_ru_{i_rj_r}$ as a sum over the partitions $\sigma\in D(k)$ with $\sigma\leq\ker j$, of numbers $A_i(\sigma)$ and $B_i(\sigma)$ not depending on $j$. Since $\ker j$ can be any partition having at most $N$ blocks, and in particular any partition in $D(k)$, by our assumption on $N$, we obtain $\sum_{\sigma\leq\tau}(A_i-B_i)(\sigma)=0$ for any $\tau\in D(k)$, and by taking $\tau=\sigma$, and by recurrence on the number of blocks, we obtain $A_i=B_i$. For $B_N$, we perform this inversion with the damping factor in place, each coefficient being then a fixed linear combination of regularized moments, and so having a limit with $\varepsilon\to0$.
+\end{proof}
+
+For instance at $k=4$ and $p=2$, for $O_N$, with $i=(1,1,2,2)$, the pairing $\sigma=\{13,24\}$ gives $-E[t^2(1-t^2)]/(N-1)^2=-1/(N(N-1)(N+2))$, with $t=u_{11}$, which is the off-diagonal entry of $W_{4N}$, and the pairing $\sigma=\{12,34\}$ gives $E[(1-t^2)^2]/(N-1)^2=(N+1)/(N(N-1)(N+2))$, which is the diagonal entry. The program weingarten.py checks Theorem 7.2 for $O_N$ at $p=2$, in exact arithmetic, as rational functions of $N$, for all the 504 pairs $(i,\sigma)$ with $k=4,6$. Summarizing, the Gaussian conditioning is the analytic side of easiness, and of super-easiness: the categories of partitions are encoded in the laws of the entries and in the conditions, and the Weingarten function itself is recovered from the multiplier integrals.
+
+\section{Free orthogonal groups}
+
+In this final section we discuss the quantum group case. Let $G\subset U_N^+$ be a closed subgroup, in the sense of Woronowicz \cite{wo1}, which is easy, coming from a category of partitions $D$. The Weingarten formula is then the same as in section 7 \cite{bco,bsp}, provided that the vectors $\xi_\sigma$ with $\sigma\in D(k)$ are linearly independent, and the main example is the free orthogonal group $O_N^+$ of Wang \cite{wan}, which corresponds to the category $NC_2$ of noncrossing pairings, the independence holding for $N\geq2$, see \cite{bcd,dif}. The left hand side of Theorem 7.2 makes sense in general, and has the following interpretation:
+
+\begin{proposition}
+For an easy quantum group $G\subset U_N^+$, with category $D$, such that the Gram matrix of $D(k)$ is invertible, set $w(i,\sigma)=\sum_{\pi\in D(k)}\delta_\pi(i)W_{kN}(\pi,\sigma)$. Then, with $P$ being the orthogonal projection onto $Fix(u^{\otimes k})$, and $\xi_\sigma$ being the fixed vectors, we have
+$$P(e_{i_1}\otimes\ldots\otimes e_{i_k})=\sum_{\sigma\in D(k)}w(i,\sigma)\xi_\sigma,$$
+and we have $\int_Gu_{i_1j_1}\ldots u_{i_kj_k}=\sum_{\sigma\leq\ker j}w(i,\sigma)$, these integrals determining the numbers $w(i,\sigma)$.
+\end{proposition}
+
+\begin{proof}
+We have $P=\sum_{\pi,\sigma}\xi_\pi W_{kN}(\pi,\sigma)\xi_\sigma^*$, and since $W_{kN}$ is symmetric, applying this to $e_i$ gives the first formula. The second one is the Weingarten formula, and the last assertion follows from the independence of the vectors $\xi_\sigma$, or by M\"obius inversion, as in the proof of Theorem 7.2, when $N\geq k/2$.
+\end{proof}
+
+Observe that the invertibility assumption is needed, because for $O_1^+$ at $k=4$ the 2 noncrossing pairings give the same vector, and the coefficients $w(i,\sigma)$ are not well-defined. In the classical case, Theorem 7.2 states that $w(i,\sigma)$ is a multiplier integral of the Wick products $\prod_{(r,s)\in\sigma}(\Sigma_S)_{i_ri_s}$. At $p=1$ this is the multiplier integral of $(\Sigma_S)_{11}^m$, with $m$ being the number of blocks, which does not depend on $\sigma$, in agreement with the fact that $e_1^{\otimes 2m}$ is invariant under all the permutations of the tensor factors. In the free case only the rotations survive, and the situation is more interesting. Let us associate to a noncrossing pairing $\sigma$ its dual tree $T(\sigma)$, whose vertices are the faces of $\sigma$, and whose edges are its blocks, each block joining the 2 faces which it separates:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \x in {1,...,8} \fill (\x,0) circle (2pt);
+\draw[magenta,thick] (1,0) arc (180:0:0.5);
+\draw[magenta,thick] (3,0) arc (180:0:2.5);
+\draw[magenta,thick] (4,0) arc (180:0:1.5);
+\draw[magenta,thick] (5,0) arc (180:0:0.5);
+\node[draw=blue,fill=blue!15,circle,inner sep=1.5pt] (o) at (3.0,2.9) {};
+\node[draw=blue,fill=blue!15,circle,inner sep=1.5pt] (a) at (1.5,0.22) {};
+\node[draw=blue,fill=blue!15,circle,inner sep=1.5pt] (b) at (5.5,2.0) {};
+\node[draw=blue,fill=blue!15,circle,inner sep=1.5pt] (c) at (5.5,1.0) {};
+\node[draw=blue,fill=blue!15,circle,inner sep=1.5pt] (d) at (5.5,0.22) {};
+\draw[blue,thick] (o)--(a); \draw[blue,thick] (o)--(b); \draw[blue,thick] (b)--(c); \draw[blue,thick] (c)--(d);
+\node at (10.5,1.4) {\small$\sigma=\{12,38,47,56\}$};
+\node at (10.5,0.8) {\small$T(\sigma)=$ path, 4 edges};
+\end{tikzpicture}
+\end{center}
+
+The rotations of $\sigma$ correspond to the changes of the root of $T(\sigma)$, viewed as a plane tree, and so $w(\sigma)$ depends only on $T(\sigma)$ as a plane tree. In fact, the computations show that much more is true. With $m$ being the number of blocks, we have:
+
+\begin{proposition}
+For $O_N^+$ and $p=1$, the numbers $w(\sigma)=\sum_\pi W_{2m,N}(\pi,\sigma)$ with $m\leq4$ are as follows:
+\begin{enumerate}
+\item $m=1,2$: $w=1/N$ and $w=1/(N(N+1))$.
+
+\item $m=3$: $w=(N-2)/D_3$ for the star, and $w=(N-1)/D_3$ for the path, with $D_3=N(N+1)(N^2-2)$.
+
+\item $m=4$: $w=(N^2-4N+2)/D_4$ for the star, $w=(N-1)^2/D_4$ for the fork, and $w=N(N-1)/D_4$ for the path, with $D_4=N(N+1)(N^2-2)(N^2+N-1)$.
+\end{enumerate}
+In particular $w(\sigma)$ depends on $\sigma$, and so is not of the form in Theorem 7.2.
+\end{proposition}
+
+\begin{proof}
+This follows by solving the linear system $\sum_\sigma N^{|\pi\vee\sigma|}w(\sigma)=1$, coming from Proposition 8.1, which is done in exact arithmetic, over $\mathbb Q(N)$, by the program free.py. Since the integral of $(\Sigma_S)_{11}^m$ does not depend on $\sigma$, no formula as in Theorem 7.2 can hold.
+\end{proof}
+
+The denominators here are Chebyshev type polynomials, as in the Gram determinants of the noncrossing pairings \cite{dif}, and the numbers $w(\sigma)$ can be negative, an example being the star with $5$ edges at $N=5$, where $w=-1/73370$, while in the classical case we have $w=1/(N(N+2)\ldots(N+2m-2))>0$. Up to $m=5$ the dihedral orbits of noncrossing pairings correspond to the trees, but at $m=6,7,8$ there are respectively $12,27,65$ dihedral orbits, and only $11,23,47$ trees. The program free.py finds that $w(\sigma)$ still depends only on the tree, for all the noncrossing pairings with $m\leq8$, at $N=5,7$, by solving the above linear system modulo a large prime, and the program freejacobi.py, using the dihedral symmetry, goes up to $m=10$, which is 16796 pairings, forming 490 dihedral orbits, and leading to 235 trees, for all $N=4,\ldots,40$. This is unexpected, because the Gram matrix is only invariant under the rotations and reflections.
+
+In order to explain this phenomenon, recall that in the classical case, at $p=1$, Theorem 7.2 states that $N^mw(\sigma)=\varphi(t^m)$, where $\varphi$ is the multiplier integral, and $t=N(\Sigma_S)_{11}$. In the language of operator-valued free probability \cite{spe}, this is the moment of a semicircular variable over the algebra $\mathbb C[t]$, whose covariance $\eta:\mathbb C[t]\to\mathbb C[t]$ is the multiplication by $t$. In the free case, by the free de Finetti theorem of Curran \cite{cur}, the Gaussian variables with random variance should be replaced by operator-valued semicircular variables, and this suggests looking for a covariance which is not a multiplication. Such a covariance exists, as we will see now. Consider the conic
+$$t^2+Nty+y^2=N(t+y),$$
+and, given $t$, let $y_\pm$ be the 2 roots in $y$, which are the roots of $y^2-Sy+P=0$, with $S=N(1-t)$ and $P=t^2-Nt$. Observe that this conic is symmetric in $t,y$, passes through the points $(0,0)$, $(N,0)$, $(0,N)$, and at $N=2$ degenerates into the pair of lines $t+y=0$ and $t+y=2$. We have the following construction:
+
+\begin{proposition}
+The divided difference operator $D:\mathbb C[t]\to\mathbb C[t]$ given by
+$$Df(t)=\frac{f(y_+)-f(y_-)}{y_+-y_-},$$
+is well-defined, with $D1=0$, $Dt=1$, $Dt^{k+1}=SDt^k-PDt^{k-1}$, and $Dt^{k+1}$ of degree $k$, with leading coefficient $(-1)^kU_k(N/2)$. Thus, for $N\geq2$, there is a unique linear map $\eta$ with $D\eta g=g$ and $(\eta g)(0)=0$, and we can set $\varphi(g)=(\eta g)'(0)$.
+\end{proposition}
+
+\begin{proof}
+The quantity $Df$ is symmetric in $y_\pm$, and so is a polynomial in $S,P$, and hence in $t$. The recurrence follows from $y^{k+1}=Sy^k-Py^{k-1}$, valid for $y=y_\pm$, and gives the leading coefficients, which are nonzero for $N\geq2$. Thus $D$ maps the polynomials vanishing at $0$ bijectively onto $\mathbb C[t]$, and we can take $\eta$ to be the inverse of this map.
+\end{proof}
+
+We have $\eta Df=f-f(0)$, $\varphi(Df)=f'(0)$, $\eta(1)=t$, and $\eta(t)=t-t^2/N$, and the leading coefficient of $\eta(t^j)$ is $(-1)^j/U_j(N/2)$. The key property of $D$ is the following boundary identity:
+
+\begin{lemma}
+For any polynomials $f,g$ we have
+$$\varphi(gDf-fDg)=g(0)f'(0)-f(0)g'(0),$$
+and so $\varphi(u\,\eta v)=\varphi(v\,\eta u)$ for any $u,v$, that is, $\eta$ is symmetric with respect to $\varphi$.
+\end{lemma}
+
+\begin{proof}
+Assume first $N>2$. On the conic, with $s=t+y$ we have $ty=s(N-s)/(N-2)$, so the symmetric polynomials in $t,y$ restrict to polynomials in $s$. The restrictions of the polynomials $(y^{k+1}-t^{k+1})/(y-t)$ have degree $k$ in $s$, and so form a basis of $\mathbb C[s]$. Thus, for the symmetric polynomial $H(t,y)=(g(t)f(y)-f(t)g(y))/(y-t)$, we have $H=(F(y)-F(t))/(y-t)$ on the conic, for a certain polynomial $F$. By multiplying by $y-t$, evaluating at $y_\pm$, subtracting and dividing by $y_+-y_-$, we obtain $gDf-fDg=DF$. Thus $\varphi(gDf-fDg)=F'(0)=H(0,0)$, which gives the formula, and the case $N=2$ follows by continuity. Finally, with $f=\eta u$ and $g=\eta v$, both vanishing at $0$, we obtain the symmetry of $\eta$.
+\end{proof}
+
+Given a rooted tree $T$, we set $F_\bullet=1$ for the tree having one vertex, and $F_T=\prod_c\eta(F_{T_c})$, with the product over the subtrees $T_c$ hanging at the children of the root. By Lemma 8.4, the number $\varphi(F_T)$ does not change when the root moves across an edge, and so depends only on $T$ as an abstract tree. We have the following contraction identity, with $A$ being the average operator $Af(t)=(f(y_+)+f(y_-))/2$:
+
+\begin{lemma}
+With $B_f(L,R)=\varphi((Df)\,\eta L\,\eta R)$, we have, for any polynomials $f,g,L,R$,
+$$B_{fg}(L,R)=B_f(L,gR)+B_g(fL,R).$$
+In particular, for $F=\prod_{i=1}^df_i$, with $f_i=\eta(B_i)$, and with $L_i=\prod_{j<i}f_j$ and $R_i=\prod_{j>i}f_j$, we have
+$$N\varphi((1-t)F)=\sum_{i=1}^d\varphi(B_i\,\eta L_i\,\eta R_i).$$
+\end{lemma}
+
+\begin{proof}
+We have $D(uv)=(Du)Av+(Au)Dv$. Applying $\varphi$ to $D(\eta u\,\eta v)$ gives $0$, both factors vanishing at $0$, and so $K=A\eta$ is antisymmetric with respect to $\varphi$. Also, by the product rule, $g\,\eta v=\eta((Dg)Kv+(Ag)v)$, and so, by using Lemma 8.4, we have
+$$\varphi(v\,\eta(gR))=\varphi(R\,g\eta v)=\varphi\big(v[(Ag)\eta R-K((Dg)\eta R)]\big).$$
+
+By using this with $v=(Df)\eta L$, and with $f,L$ and $g,R$ interchanged, and by adding, the terms containing $K$ cancel, and we obtain the first formula. By iterating it, starting with $L=R=1$, we obtain $\varphi(t^2DF)=\sum_i\varphi(B_i\eta L_i\eta R_i)$, because $\eta(1)=t$ and $D\eta=id$, and Lemma 8.4 with $g=t^2$, where $Dt^2=N(1-t)$, gives $\varphi(t^2DF)=N\varphi((1-t)F)$.
+\end{proof}
+
+The second formula matches the capping of noncrossing pairings. Indeed, consider a noncrossing pairing $\tau$ on $2m-2$ points, and a gap between 2 consecutive points of $\tau$, in cyclic order. The pairings $\sigma$ on $2m$ points which become $\tau$ when capping 2 new points inserted in the gap are $\tau$ plus a new block, and the $d$ pairings obtained by opening one of the $d$ blocks $(a_i,b_i)$ which bound the face of the gap, and joining $a_i,b_i$ to the new points, as follows, with $L_i,B_i,R_i$ being the forests on the left of the block, inside the block, and on the right of the block:
+
+\begin{center}
+\begin{tikzpicture}[x=5.6mm,y=5.6mm,thick]
+\foreach \x in {1,4,7,15,18,21} \draw[blue] (\x,0) arc(180:0:.5);
+\draw[magenta,very thick] (17,0) arc(180:0:1.5);
+\draw[magenta,very thick] (0,0) arc(180:0:1.5);
+\draw[magenta,very thick] (6,0) arc(180:0:1.5);
+\foreach \x in {0,1,...,9,15,16,...,22} \fill (\x,0) circle (1.7pt);
+\foreach \x in {0,9} \fill[brown] (\x,0) circle (2.6pt);
+\foreach \x/\lab in {1.5/L_i,4.5/B_i,7.5/R_i,15.5/L_i,18.5/B_i,21.5/R_i} \node[below] at (\x,-0.05) {\small$\lab$};
+\draw[->,brown] (10.4,.4)--(13.6,.4) node[midway,above] {\small cap};
+\end{tikzpicture}
+\end{center}
+
+Here the 2 new points, in brown, are adjacent across the cut of the circle. With this picture in mind, we can now formulate the main result of this section, which is as follows:
+
+\begin{theorem}
+For $O_N^+$ with $N\geq2$, and $p=1$, we have the formula
+$$N^mw(\sigma)=\varphi(F_{T(\sigma)}),$$
+for any noncrossing pairing $\sigma$ with $m$ blocks, and any choice of the root of $T(\sigma)$. In particular, $w(\sigma)$ depends only on the dual tree $T(\sigma)$, as an abstract tree.
+\end{theorem}
+
+\begin{proof}
+Set $v_m(\sigma)=N^{-m}\varphi(F_{T(\sigma)})$, which is well-defined by Lemma 8.4. Consider $\tau$ and a gap as above, root $T(\tau)$ at the face of the gap, and let $F=\prod_i\eta(B_i)$ be the corresponding polynomial, the product being over the blocks bounding this face. The pairing $\tau$ plus a new block gives a loop, of weight $N$, and the value $v_m=N^{-m}\varphi(tF)$, and the pairing obtained by opening the block $i$, rooted at the face inside the opened block, gives $v_m=N^{-m}\varphi(B_i\eta L_i\eta R_i)$. Thus, by Lemma 8.5, the cap of $\sum_\sigma v_m(\sigma)\xi_\sigma$ is
+$$N^{-m}\Big(N\varphi(tF)+N\varphi((1-t)F)\Big)\xi_\tau+\ldots=N^{-m+1}\varphi(F)\xi_\tau+\ldots=v_{m-1}(\tau)\xi_\tau+\ldots$$
+
+Since any noncrossing pairing can be removed by successive caps, and $v_0=1$, we obtain $\sum_\sigma N^{|\pi\vee\sigma|}v_m(\sigma)=1$ for any $\pi$. By Proposition 8.1 and the invertibility of the Gram matrix for $N\geq2$, this gives $v_m=w$.
+\end{proof}
+
+Summing over $\sigma$ gives the moments of $u_{11}$, whose law over $O_N^+$ is known from \cite{bcz}, while here we obtain the individual row sums. Cap relations of the above type were used by Brannan and Collins \cite{bcd}, in their study of the dual bases of the Temperley-Lieb algebras. The program freeproof.py checks Theorem 8.6, by implementing $D$ and $\eta$ in exact arithmetic, and solving the Gram equations for $m\leq7$ at $N=2,3,5,7$, and also finds agreement with the values from free.py, for $m\leq8$ at $N=7$.
+
+Let us identify now $\varphi$ and $\eta$. The moments of $\varphi$ are as follows, with the next ones, $\varphi(t^6),\varphi(t^7)$, having in addition the factors $N^3+N^2-2N-1$ and $N^4-4N^2+2$ in their denominators:
+$$\varphi(t^2)=\frac{N}{N+1},\quad\varphi(t^3)=\frac{N^2(N-2)}{(N+1)(N^2-2)},\quad\varphi(t^4)=\frac{N^3(N^2-4N+2)}{(N+1)(N^2-2)(N^2+N-1)},$$
+$$\varphi(t^5)=\frac{N^4(N-2)(N^2-6N+3)}{(N+1)(N^2-2)(N^2-3)(N^2+N-1)}.$$
+
+All these denominators are factors of the Chebyshev polynomials $U_n(N/2)$, namely $U_2=N^2-1$, $U_3=N(N^2-2)$, $U_4=(N^2-N-1)(N^2+N-1)$, $U_5=N(N^2-1)(N^2-3)$, and so on. As for the covariance, we have for instance
+$$\eta(t)=t-\frac{t^2}{N},\qquad\eta(t^2)=\frac{N}{N+1}\,t-\frac{2N-1}{N^2-1}\,t^2+\frac{1}{N^2-1}\,t^3.$$
+
+Observe that $\varphi((t-1)^2)=-1/(N+1)$, so $\varphi$ is not positive on the real polynomials, and the semicircular interpretation of Theorem 8.6 is only algebraic. The functional $\varphi$ is in fact an Askey-Wilson functional \cite{awi,kls}, as follows:
+
+\begin{theorem}
+Assume $N>2$, write $N=q+q^{-1}$ with $q>1$, and set $r=q^{-1}$, $d=N/(N+2)$, $\lambda=-id\sqrt{r}/(1-r)$ and $x(z)=d+\lambda(z+z^{-1})$. Then $\varphi(f)$ is the normalized Askey-Wilson integral of $f(x(z))$, with parameters
+$$(i\sqrt{r},\ i\sqrt{r},\ -ir^{3/2},\ -ir^{3/2}),$$
+and base $r^2$. At $N=2$ we have $\varphi(e^{u(t-1)})=u/\sinh u$, and $\varphi$ is the continuous Hahn functional with all parameters $1/2$, in the variable $s$ given by $t=1+2is$.
+\end{theorem}
+
+\begin{proof}
+With $a=i\sqrt{r}$ and $c=-ir^{3/2}$ we have $c=-ra$, $ac=r^2$ and $x(a)=0$, and a direct computation gives $y_+=x(-rz)$ and $y_-=x(-z/r)$, when $t=x(z)$. Consider the polynomials $F_n=(az,a/z;r^2)_n$ and $H_n=(cz,c/z;r^2)_n$, in the variable $x(z)$. Multiplication by $H_k$ shifts one copy of $c$ to $cr^{2k}$, and the Askey-Wilson integral \cite{awi} gives the value of the normalized functional $\mathcal L$ on $H_k$. On the other hand, the 2 products $F_n(y_\pm)$ share the factor $H_{n-1}(t)$, and this gives $DF_n=-(a/\lambda)(1-r^{2n})/(1-r^2)\cdot H_{n-1}$, as well as $F_n'(0)=-(a/\lambda)(r^2,-r^3;r^2)_{n-1}$, which is equal to $\mathcal L(DF_n)$. Thus $\mathcal L(Df)=f'(0)=\varphi(Df)$ for any $f$, and since $D$ is onto, $\mathcal L=\varphi$. At $N=2$ we have $Df(t)=(f(2-t)-f(-t))/2$, and the formula follows by a direct computation, the corresponding density in $s$ being $(\pi/2)\cosh^{-2}(\pi s)$.
+\end{proof}
+
+The program freeproof.py checks this numerically at $N=3,5$, by computing the moments of the Askey-Wilson weight. Right inverses of the Askey-Wilson operators were studied by Brown and Ismail \cite{bri}, and here $\eta$ is such a right inverse, normalized at $0$. The structure of $\eta$ becomes clear in the orthogonal polynomials of $\varphi$, which are Askey-Wilson polynomials, in an affine variable. We have:
+
+\begin{theorem}
+For $N\geq2$, the monic orthogonal polynomials $p_0,p_1,p_2,\ldots$ of $\varphi$ exist, and $\eta$ is tridiagonal in their basis,
+$$\eta(p_j)=a_jp_{j+1}+b_jp_j+c_jp_{j-1},$$
+with $a_j=(-1)^j/U_j(N/2)$. For $N>2$, with $V_j=q^j+q^{-j}=2T_j(N/2)$, we have
+$$b_j=(-1)^j\frac{2N}{N+2}\left(\frac{1}{V_j}+\frac{1}{V_{j+1}}\right),\qquad a_{j-1}c_j=-\frac{N^2(V_{2j}-2)}{(N+2)(V_{2j}+2)(V_{2j}-N)},$$
+and at $N=2$ we have $a_j=(-1)^j/(j+1)$, $b_j=(-1)^j$ and $a_{j-1}c_j=-j^2/(4j^2-1)$.
+\end{theorem}
+
+\begin{proof}
+For $N>2$, the recurrence of the Askey-Wilson polynomials \cite{awi,kls} gives $tp_j=p_{j+1}+\alpha_jp_j+\beta_jp_{j-1}$, with $\beta_j\neq0$, so the polynomials $p_j$ exist, and $\varphi(p_j^2)=\beta_j\varphi(p_{j-1}^2)$. For $k<j-1$ we have $\varphi(p_k\eta(p_j))=\varphi(p_j\eta(p_k))=0$, by Lemma 8.4, which gives the tridiagonal form, with $a_j$ being the leading coefficient of $\eta(t^j)$, and with $c_j=a_{j-1}\beta_j$. As for $b_j$, in the variable $t-d$ the conic is invariant under the simultaneous negation of the centered variables, and so $\eta((t-d)^j)$ has no term of degree $j$ in $t-d$, for $j\geq1$, and comparing the terms of degree $j$ in $\eta(p_j)$ gives $b_j$ in terms of the numbers $\alpha_l$. Finally, the case $N=2$ follows similarly, from the continuous Hahn polynomials \cite{kls}, or by continuity.
+\end{proof}
+
+The program freeproof.py checks these formulae in exact arithmetic, for $j\leq10$, at $N=2,3,4,5,7,10$. For instance $b_1=-2(N-1)/(N^2-2)$ and $a_0c_1=-1/(N+1)$. In the classical case the same picture holds, in a degenerate way, with $\eta$ being the multiplication by $t$. Many questions remain, such as the case $p\geq2$, where the covariance should become matrix-valued, and the other free quantum groups $U_N^+,B_N^+,H_N^+,S_N^+$, where the semicircular variables should be replaced by their circular, shifted, Bessel and Poisson versions. Let us end with the quantum groups where the methods of this paper apply as such:
+
+\begin{theorem}
+The Gaussian conditioning formulae of this paper extend to the following quantum groups:
+\begin{enumerate}
+\item The twisted quantum groups $O_N',U_N',Sp_N'$, with the integrals of the ordered words being those over $O_N,U_N,Sp_N$, multiplied by the sign $(-1)^{n(i)+n(j)}$ from \cite{sew}.
+
+\item The half-liberated orthogonal group $O_N^*$, with the integrals $\int_{O_N^*}u_{i_1j_1}\ldots u_{i_kj_k}$ being equal to $\int_{U_N}v_{i_1j_1}\bar{v}_{i_2j_2}v_{i_3j_3}\bar{v}_{i_4j_4}\ldots$ for $k$ even, and to $0$ for $k$ odd.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) This follows from the Weingarten formula in \cite{sew}, where the sign depends only on the multi-indices, as explained in section 2. (2) The category of $O_N^*$ consists of the pairings joining odd and even positions \cite{bsp}, and this is the category of $U_N$ restricted to the alternating words $\circ\bullet\circ\bullet\ldots$, with the same Gram matrix and the same Kronecker symbols, so the Weingarten formulae coincide, in agreement with the matrix model of $O_N^*$ from \cite{bdv}. Thus the Gaussian conditioning formula for $U_N$ from \cite{uco} applies.
+\end{proof}
+
+As an illustration, here are a few integrals over $O_N$, its half-liberation $O_N^*$, and its free version $O_N^+$, computed with the program twisted.py, via the Weingarten formula, in exact arithmetic, as rational functions of $N$, with the words being taken as written:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+word&$O_N$&$O_N^*$&$O_N^+$\\
+\hline
+\rule[-12pt]{0pt}{30pt}$u_{11}^4$&$\dfrac{3}{N(N+2)}$&$\dfrac{2}{N(N+1)}$&$\dfrac{2}{N(N+1)}$\\
+\hline
+\rule[-12pt]{0pt}{30pt}$u_{11}^2u_{12}^2$&$\dfrac{1}{N(N+2)}$&$\dfrac{1}{N(N+1)}$&$\dfrac{1}{N(N+1)}$\\
+\hline
+\rule[-12pt]{0pt}{30pt}$u_{11}^2u_{22}^2$&$\dfrac{N+1}{N(N-1)(N+2)}$&$\dfrac{1}{(N-1)(N+1)}$&$\dfrac{1}{(N-1)(N+1)}$\\
+\hline
+\rule[-12pt]{0pt}{30pt}$u_{11}u_{12}u_{21}u_{22}$&$-\dfrac{1}{N(N-1)(N+2)}$&$0$&$0$\\
+\hline
+\rule[-12pt]{0pt}{30pt}$u_{11}^2u_{12}^2u_{21}^2$&$\dfrac{N+1}{N(N-1)(N+2)(N+4)}$&$\dfrac{1}{(N-1)(N+1)(N+2)}$&$\dfrac{N-1}{N(N+1)(N^2-2)}$\\
+\hline
+\end{tabular}
+\end{center}
+
+\smallskip
+
+As for the twist $O_N'$, its integrals are those over $O_N$, except for the fourth one, which changes sign, because the column indices $j=(1,2,1,2)$ have $n(j)=3$, while the row indices $i=(1,1,2,2)$ have $n(i)=4$. As for the half-liberated and free integrals, these coincide in degree $4$, because the pairings of $4$ points joining odd and even positions are precisely the noncrossing ones, but differ in degree $6$, where the half-liberated category contains the pairing $\{14,25,36\}$, which is crossing, and does not contain the pairing $\{12,36,45\}$, which is noncrossing. Observe also that the half-liberated integrals of the even powers are the corresponding integrals of the moduli over $U_N$, for instance $1/(N(N+1))$ being $\int_{U_N}|v_{11}|^2|v_{12}|^2dv$. Regarding the free integrals of $u_{11}^{2m}$, these are the sums of the numbers $w(\sigma)$ from Theorem 8.6, over the noncrossing pairings $\sigma$, for instance $2/(N(N+1))$ for $u_{11}^4$, coming from the 2 noncrossing pairings of 4 points, whose dual tree is the path with 2 edges.
+
+In general, the words made of even powers of the coordinates behave in a simple way, and this shows that the results of this paper regarding $O_N,U_N$, such as the two-row formulae, the $2\times2$ formulae, and the asymptotics in the regime ``$N$ fixed, degree $\to\infty$'', extend to the twisted and half-liberated cases, the first $p$ rows of $O_N^*$ behaving, at the level of these words, as complex Gaussian rows conditioned as in Theorem A at $\beta=2$. Summarizing, the Gaussian conditioning approach covers as well these groups, while in the free case it is replaced by the analytic structure from Theorems 8.6-8.8, with the divided difference operator $D$ playing the role of the Gaussian multipliers. To be more precise, regarding the twisted and half-liberated cases, we have:
+
+\begin{theorem}
+Consider the integrals $I_G(a)=\int_G\prod_{ij}u_{ij}^{2a_{ij}}$, with $a_{ij}\in\mathbb N$, and with the factors $u_{ij}^{2a_{ij}}$ being taken in a fixed order.
+\begin{enumerate}
+\item For the twisted orthogonal group we have $I_{O_N'}(a)=I_{O_N}(a)$.
+
+\item For the half-liberated orthogonal group we have $I_{O_N^*}(a)=\int_{U_N}\prod_{ij}|v_{ij}|^{2a_{ij}}dv$.
+\end{enumerate}
+In particular, the integrals of $\prod_{ij}u_{ij}^{2k}$ over $O_N'$ and $O_N^*$ have the same growth rates as those over $O_N$ and $U_N$, computed in \cite{gco,uco}. The same holds for $U_N'$ and $Sp_N'$, with the moduli being written as words in the complex coordinates.
+\end{theorem}
+
+\begin{proof}
+(1) Each coordinate $u_{ij}$ occupies $2a_{ij}$ consecutive positions of the word, so the number $n(i)$ is a sum of products of the form $2a_{ij}\cdot2a_{kl}$, and so is even, and the same holds for $n(j)$. Thus the sign in Theorem 8.9 (1) is trivial, and we obtain the result. (2) Since all the blocks of the word have even length, each of them starts at an odd position, and so, by Theorem 8.9 (2), the word $u_{ij}^{2a_{ij}}$ becomes $(v_{ij}\bar{v}_{ij})^{a_{ij}}=|v_{ij}|^{2a_{ij}}$. Finally, the last assertions follow from (1) and (2), and from their analogues for $U_N'$ and $Sp_N'$, where the indices of the complex coordinates which appear in the expression of a modulus $|u_{ij}|^2$ belong to the same classes $[a]$, so the sign is again trivial.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{aar}G.E. Andrews, R. Askey and R. Roy, Special functions, Cambridge Univ. Press (1999).
+
+\bibitem{awi}R. Askey and J. Wilson, Some basic hypergeometric orthogonal polynomials that generalize Jacobi polynomials, {\em Mem. Amer. Math. Soc.} {\bf 54} (1985).
+
+\bibitem{bai}W.N. Bailey, Generalized hypergeometric series, Cambridge Univ. Press (1935).
+
+\bibitem{bbc}T. Banica, S.T. Belinschi, M. Capitaine and B. Collins, Free Bessel laws, {\em Canad. J. Math.} {\bf 63} (2011), 3--37.
+
+\bibitem{bco}T. Banica and B. Collins, Integration over compact quantum groups, {\em Publ. Res. Inst. Math. Sci.} {\bf 43} (2007), 277--302.
+
+\bibitem{bcs}T. Banica, B. Collins and J.M. Schlenker, On orthogonal matrices maximizing the 1-norm, {\em Indiana Univ. Math. J.} {\bf 59} (2010), 839--856.
+
+\bibitem{int}T. Banica, B. Collins and J.M. Schlenker, On polynomial integrals over the orthogonal group, {\em J. Combin. Theory Ser. A} {\bf 118} (2011), 778--795.
+
+\bibitem{bcz}T. Banica, B. Collins and P. Zinn-Justin, Spectral analysis of the free orthogonal matrix, {\em Int. Math. Res. Not.} {\bf 17} (2009), 3286--3309.
+
+\bibitem{cgi}T. Banica and J.M. Schlenker, Combinatorial aspects of orthogonal group integrals, {\em Internat. J. Math.} {\bf 22} (2011), 1611--1646.
+
+\bibitem{bsp}T. Banica and R. Speicher, Liberation of orthogonal Lie groups, {\em Adv. Math.} {\bf 222} (2009), 1461--1501.
+
+\bibitem{bdv}J. Bichon and M. Dubois-Violette, Half-commutative orthogonal Hopf algebras, {\em Pacific J. Math.} {\bf 263} (2013), 13--28.
+
+\bibitem{bcd}M. Brannan and B. Collins, Dual bases in Temperley-Lieb algebras, quantum groups, and a question of Jones, {\em Quantum Topol.} {\bf 9} (2018), 715--748.
+
+\bibitem{bri}B.M. Brown and M.E.H. Ismail, A right inverse of the Askey-Wilson operator, {\em Proc. Amer. Math. Soc.} {\bf 123} (1995), 2071--2079.
+
+\bibitem{uco}Claude 5.2 Fable and Teo 2.1 Lynx, Unitary group integrals via Gaussian conditioning, zenodo:24963703 (2026).
+
+\bibitem{col}B. Collins, Moments and cumulants of polynomial random variables on unitary groups, the Itzykson-Zuber integral, and free probability, {\em Int. Math. Res. Not.} {\bf 17} (2003), 953--982.
+
+\bibitem{cmn}B. Collins, S. Matsumoto and J. Novak, The Weingarten calculus, {\em Notices Amer. Math. Soc.} {\bf 69} (2022), 734--745.
+
+\bibitem{csn}B. Collins and P. \'Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic group, {\em Comm. Math. Phys.} {\bf 264} (2006), 773--795.
+
+\bibitem{cki}K. Coulembier and M. Kieburg, Pizzetti formulae for Stiefel manifolds and applications, {\em Lett. Math. Phys.} {\bf 105} (2015), 1333--1376.
+
+\bibitem{cur}S. Curran, Quantum rotatability, {\em Trans. Amer. Math. Soc.} {\bf 362} (2010), 4831--4851.
+
+\bibitem{dif}P. Di Francesco, Meander determinants, {\em Comm. Math. Phys.} {\bf 191} (1998), 543--583.
+
+\bibitem{dum}I. Dumitriu and A. Edelman, Matrix models for beta ensembles, {\em J. Math. Phys.} {\bf 43} (2002), 5830--5847.
+
+\bibitem{ede}A. Edelman and N.R. Rao, Random matrix theory, {\em Acta Numer.} {\bf 14} (2005), 233--297.
+
+\bibitem{glo}T. Gorin and G.V. L\'opez, Monomial integrals on the classical groups, {\em J. Math. Phys.} {\bf 49} (2008), 013503.
+
+\bibitem{hua}L.K. Hua, Harmonic analysis of functions of several complex variables in the classical domains, AMS (1963).
+
+\bibitem{iwo}M. Idel and M.M. Wolf, Sinkhorn normal form for unitary matrices, {\em Linear Algebra Appl.} {\bf 471} (2015), 76--84.
+
+\bibitem{kls}R. Koekoek, P.A. Lesky and R.F. Swarttouw, Hypergeometric orthogonal polynomials and their $q$-analogues, Springer (2010).
+
+\bibitem{mui}R.J. Muirhead, Aspects of multivariate statistical theory, Wiley (1982).
+
+\bibitem{ne1}Y.A. Neretin, Hua type integrals over unitary groups and over projective limits of unitary groups, {\em Duke Math. J.} {\bf 114} (2002), 239--266.
+
+\bibitem{spe}R. Speicher, Combinatorial theory of the free product with amalgamation and operator-valued free probability theory, {\em Mem. Amer. Math. Soc.} {\bf 132} (1998).
+
+\bibitem{sze}G. Szeg\"o, Orthogonal polynomials, AMS (1939).
+
+\bibitem{gco}Teo and Claude, Gaussian conditioning for orthogonal group integrals, zenodo:24900325 (2026).
+
+\bibitem{sew}Teo B and Claude F, The super-easy Weingarten formula, zenodo:24803170 (2026).
+
+\bibitem{bis}Teo B and Claude O, Cocyclic Hadamard matrices in bistochastic form, zenodo:24666754 (2026).
+
+\bibitem{wan}S. Wang, Free products of compact quantum groups, {\em Comm. Math. Phys.} {\bf 167} (1995), 671--692.
+
+\bibitem{wei}D. Weingarten, Asymptotic behavior of group integrals in the limit of infinite rank, {\em J. Math. Phys.} {\bf 19} (1978), 999--1001.
+
+\bibitem{won}R. Wong, Asymptotic approximations of integrals, Academic Press (1989).
+
+\bibitem{wo1}S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613--665.
+
+\bibitem{zha}F. Zhang, Quaternions and matrices of quaternions, {\em Linear Algebra Appl.} {\bf 251} (1997), 21--57.
+
+\end{thebibliography}
+
+\end{document}
