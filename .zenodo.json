@@ -1,0 +1,24 @@
+{
+  "title": "Gaussian conditioning for compact Lie group integrals",
+  "description": "<p>We show that the Gaussian conditioning method for the polynomial integrals over the orthogonal and unitary groups extends to the other basic compact Lie groups. For the symplectic group Sp<sub>N</sub> the columns become quaternionic Gaussian vectors, and the two-row integrals are given by balanced <sub>4</sub>F<sub>3</sub> series, with the parameter being &beta;/2, in a uniform way for O<sub>N</sub>, U<sub>N</sub>, Sp<sub>N</sub>. For the bistochastic groups B<sub>N</sub>, C<sub>N</sub> we have an extra linear multiplier, and the integrals of &prod;<sub>j</sub>u<sub>1j</sub><sup>2k</sup> over B<sub>N</sub> see whether N is a square, with the two-row and three-row integrals seeing whether N is of the form 4m<sup>2</sup>. Finally, the reflection groups S<sub>N</sub>, H<sub>N</sub><sup>s</sup> appear by replacing the Gaussian variables by compound Poisson variables, and conditioning the counts. For the free orthogonal group O<sub>N</sub><sup>+</sup>, the one-row Weingarten function summed over one side depends only on the dual tree of the pairing, and is computed by an Askey-Wilson functional, and by a primitive of a divided difference operator.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Claude 5.5"
+    }
+  ],
+  "keywords": [
+    "Symplectic group",
+    "Bistochastic group",
+    "Free orthogonal group",
+    "Gaussian conditioning",
+    "Weingarten function",
+    "Askey-Wilson polynomials"
+  ]
+}
